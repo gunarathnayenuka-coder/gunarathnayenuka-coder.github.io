@@ -2,13 +2,36 @@ import { motion } from 'framer-motion';
 import { PROFILE } from '../data/profile';
 import { SectionHeader } from './SectionHeader';
 
+const PILLAR_STYLES = [
+  {
+    badge: 'from-emerald-400 to-teal-500 text-slate-950',
+    border: 'hover:border-emerald-400/45',
+    glow: 'from-emerald-500/12 via-transparent to-transparent',
+  },
+  {
+    badge: 'from-cyan-400 to-blue-500 text-slate-950',
+    border: 'hover:border-cyan-400/45',
+    glow: 'from-cyan-500/12 via-transparent to-transparent',
+  },
+  {
+    badge: 'from-violet-400 to-indigo-500 text-white',
+    border: 'hover:border-violet-400/45',
+    glow: 'from-violet-500/14 via-transparent to-transparent',
+  },
+  {
+    badge: 'from-amber-400 to-rose-500 text-slate-950',
+    border: 'hover:border-amber-400/45',
+    glow: 'from-amber-500/12 via-transparent to-transparent',
+  },
+];
+
 export function About() {
   return (
-    <section id="about" className="relative py-20 sm:py-24 lg:py-28">
-      <div className="section-hairline mx-auto mb-20 max-w-7xl" aria-hidden="true" />
+    <section id="about" className="relative py-18 sm:py-22 lg:py-24">
+      <div className="section-hairline mx-auto mb-16 max-w-7xl" aria-hidden="true" />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left Editorial Column */}
           <div className="lg:col-span-5">
             <SectionHeader
@@ -18,65 +41,69 @@ export function About() {
             />
 
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5 }}
-              className="space-y-5 text-base leading-relaxed text-slate-300"
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.48 }}
+              className="space-y-4 text-sm leading-relaxed text-slate-300 sm:text-base"
             >
-              <p className="text-lg font-medium leading-relaxed text-slate-100">
+              <p className="text-base font-medium leading-relaxed text-white sm:text-lg">
                 {PROFILE.aboutLead}
               </p>
-              <p className="text-slate-400">{PROFILE.aboutSecondary}</p>
+              <p className="text-slate-300/85">{PROFILE.aboutSecondary}</p>
             </motion.div>
 
-            {/* Editorial Operating Principle Block */}
+            {/* Colorful Engineering Ethos Card */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="mt-8 border-l-2 border-emerald-500/60 bg-slate-900/40 px-5 py-4"
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.48, delay: 0.08 }}
+              className="mt-7 rounded-xl border border-cyan-400/30 bg-gradient-to-br from-emerald-500/12 via-cyan-500/10 to-indigo-500/14 p-5"
             >
-              <p className="font-mono text-[11px] tracking-[0.16em] uppercase text-emerald-400">
-                Engineering Ethos
+              <p className="font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-cyan-300">
+                Engineering Standard
               </p>
-              <p className="mt-2 font-mono text-sm leading-relaxed text-slate-200">
+              <p className="mt-2 font-mono text-xs leading-relaxed text-slate-100 sm:text-sm">
                 Authorized testing only. Reproducible evidence over assumptions. Fix root causes,
                 not surface symptoms.
               </p>
             </motion.div>
           </div>
 
-          {/* Right Editorial Architectural Index */}
-          <div className="lg:col-span-7">
-            <div className="divide-y divide-slate-800/80 border-y border-slate-800/80">
-              {PROFILE.aboutPillars.map((pillar, idx) => (
+          {/* Right Colorful 2x2 Bento Pillars */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+            {PROFILE.aboutPillars.map((pillar, idx) => {
+              const style = PILLAR_STYLES[idx % PILLAR_STYLES.length];
+              return (
                 <motion.article
                   key={pillar.index}
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
+                  viewport={{ once: true, amount: 0.1 }}
                   transition={{ duration: 0.45, delay: idx * 0.06 }}
-                  className="group grid gap-4 py-7 transition-colors sm:grid-cols-12 sm:items-start sm:gap-6"
+                  className={`surface-panel surface-panel-hover relative overflow-hidden rounded-2xl p-6 ${style.border}`}
                 >
-                  <div className="flex items-center gap-3 sm:col-span-2">
-                    <span className="font-mono text-xs font-semibold tracking-[0.18em] text-emerald-400">
+                  <div
+                    className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${style.glow}`}
+                    aria-hidden="true"
+                  />
+                  <div className="relative">
+                    <span
+                      className={`inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br ${style.badge} font-mono text-xs font-extrabold`}
+                    >
                       {pillar.index}
                     </span>
-                    <span className="h-px flex-1 bg-slate-800 transition-colors group-hover:bg-emerald-500/50 sm:hidden" />
-                  </div>
-                  <div className="sm:col-span-10">
-                    <h3 className="font-display text-xl font-bold text-slate-100 transition-colors group-hover:text-emerald-300">
+                    <h3 className="mt-4 font-display text-lg font-bold text-white">
                       {pillar.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-400 sm:text-base">
+                    <p className="mt-2 text-sm leading-relaxed text-slate-300/85">
                       {pillar.description}
                     </p>
                   </div>
                 </motion.article>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
       </div>

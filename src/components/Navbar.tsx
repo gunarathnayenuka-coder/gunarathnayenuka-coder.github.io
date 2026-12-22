@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Download, Menu, Shield, X } from 'lucide-react';
+import { Download, Menu, Shield, Sparkles, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { NAV_ITEMS, PROFILE } from '../data/profile';
 
@@ -10,7 +10,7 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 20);
 
       const scrollPosition = window.scrollY + 140;
       let current = 'home';
@@ -61,20 +61,20 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-slate-800/80 bg-[#05080F]/88 backdrop-blur-xl shadow-[0_12px_32px_-16px_rgba(0,0,0,0.85)]'
+          ? 'border-b border-white/10 bg-[#060918]/82 backdrop-blur-xl shadow-[0_14px_36px_-18px_rgba(6,182,212,0.28)]'
           : 'border-b border-transparent bg-transparent'
       }`}
     >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded focus:bg-emerald-500 focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-slate-950"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-cyan-400 focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-slate-950"
       >
         Skip to main content
       </a>
 
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
       >
         {/* Brand Identity */}
         <a
@@ -83,27 +83,29 @@ export function Navbar() {
             e.preventDefault();
             handleNavClick('home');
           }}
-          className="group flex items-center gap-3 focus-visible:rounded-md"
+          className="group flex items-center gap-3 focus-visible:rounded-lg"
         >
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-md border border-emerald-500/40 bg-emerald-500/10 font-mono text-xs font-bold tracking-wider text-emerald-300 transition-colors group-hover:border-emerald-400 group-hover:bg-emerald-500/15">
-            {PROFILE.monogram}
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 via-cyan-400 to-indigo-500 p-[1.5px] shadow-[0_0_24px_-6px_rgba(34,211,238,0.65)]">
+            <span className="flex h-full w-full items-center justify-center rounded-[10px] bg-[#070C1E] font-mono text-xs font-extrabold tracking-wider text-white">
+              {PROFILE.monogram}
+            </span>
             <Shield
-              className="pointer-events-none absolute -right-1 -bottom-1 h-3.5 w-3.5 fill-[#05080F] text-emerald-400"
+              className="pointer-events-none absolute -right-1 -bottom-1 h-3.5 w-3.5 fill-[#070C1E] text-emerald-400"
               aria-hidden="true"
             />
           </span>
           <div className="flex flex-col">
-            <span className="font-mono text-sm font-semibold tracking-[0.14em] text-slate-100 transition-colors group-hover:text-emerald-300">
+            <span className="font-display text-sm font-extrabold tracking-wide text-white transition-colors group-hover:text-cyan-300">
               {PROFILE.brandMark}
             </span>
-            <span className="hidden font-mono text-[10px] tracking-[0.16em] text-slate-500 sm:block">
-              SEC // ENG // OPS
+            <span className="hidden font-mono text-[10px] tracking-[0.14em] text-cyan-300/75 sm:block">
+              CYBER · DEVOPS · FULL-STACK
             </span>
           </div>
         </a>
 
-        {/* Desktop Links */}
-        <div className="hidden items-center gap-1 lg:flex">
+        {/* Desktop Pill Nav */}
+        <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-slate-900/65 p-1.5 backdrop-blur-md lg:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -115,35 +117,35 @@ export function Navbar() {
                   handleNavClick(item.id);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative px-3.5 py-2 font-mono text-xs tracking-[0.08em] uppercase transition-colors ${
+                className={`relative rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-colors ${
                   isActive
-                    ? 'text-emerald-300'
-                    : 'text-slate-400 hover:text-slate-100'
+                    ? 'text-white'
+                    : 'text-slate-300 hover:text-white'
                 }`}
               >
-                {item.label}
                 {isActive && (
                   <motion.span
-                    layoutId="activeNavIndicator"
-                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className="absolute inset-x-3.5 -bottom-[1px] h-[2px] bg-gradient-to-r from-emerald-400 to-cyan-400"
+                    layoutId="activeNavPill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-emerald-500/80 via-cyan-500/80 to-indigo-500/80 shadow-[0_0_18px_-4px_rgba(34,211,238,0.75)]"
                   />
                 )}
+                {item.label}
               </a>
             );
           })}
         </div>
 
-        {/* Desktop Right CTA */}
+        {/* Desktop Right CTAs */}
         <div className="hidden items-center gap-2.5 lg:flex">
           {PROFILE.cvUrl && (
             <a
               href={PROFILE.cvUrl}
               download="Yenuka_Gunarathna_CV.pdf"
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-700/90 bg-slate-900/75 px-3.5 py-2 font-mono text-xs font-medium tracking-wider uppercase text-slate-200 transition-all hover:border-emerald-500/45 hover:text-emerald-300"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-100 transition-all hover:border-cyan-400/50 hover:bg-white/10 hover:text-cyan-200"
             >
-              <Download className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              CV
+              <Download className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
+              CV PDF
             </a>
           )}
           <a
@@ -152,10 +154,10 @@ export function Navbar() {
               e.preventDefault();
               handleNavClick('contact');
             }}
-            className="inline-flex items-center gap-2 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 font-mono text-xs font-medium tracking-wider uppercase text-emerald-300 transition-all hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-emerald-200"
+            className="btn-aurora inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-slate-950"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-            Engage
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            Hire Me
           </a>
         </div>
 
@@ -166,7 +168,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation-drawer"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-800 bg-slate-900/70 text-slate-200 transition-colors hover:border-emerald-500/40 hover:text-emerald-300 lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-100 transition-colors hover:border-cyan-400/50 hover:text-cyan-300 lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -182,7 +184,7 @@ export function Navbar() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 top-18 z-40 bg-black/70 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 top-[4.5rem] z-40 bg-black/75 backdrop-blur-sm lg:hidden"
               aria-hidden="true"
             />
             <motion.div
@@ -191,9 +193,9 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-x-0 top-18 z-50 border-b border-slate-800 bg-[#070C16]/98 px-4 pt-4 pb-6 shadow-2xl backdrop-blur-xl lg:hidden"
+              className="fixed inset-x-0 top-[4.5rem] z-50 border-b border-white/10 bg-[#080D22]/96 px-4 pt-4 pb-6 shadow-2xl backdrop-blur-xl lg:hidden"
             >
-              <div className="flex flex-col space-y-1">
+              <div className="flex flex-col space-y-1.5">
                 {NAV_ITEMS.map((item, idx) => {
                   const isActive = activeSection === item.id;
                   return (
@@ -204,25 +206,25 @@ export function Navbar() {
                         e.preventDefault();
                         handleNavClick(item.id);
                       }}
-                      className={`flex items-center justify-between rounded-md border px-4 py-3 font-mono text-xs tracking-[0.14em] uppercase transition-colors ${
+                      className={`flex items-center justify-between rounded-xl border px-4 py-3 text-xs font-semibold tracking-wider uppercase transition-colors ${
                         isActive
-                          ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-                          : 'border-transparent text-slate-300 hover:border-slate-800 hover:bg-slate-900/70 hover:text-white'
+                          ? 'border-cyan-400/45 bg-gradient-to-r from-emerald-500/15 via-cyan-500/15 to-indigo-500/15 text-cyan-200'
+                          : 'border-transparent text-slate-300 hover:border-white/10 hover:bg-white/5 hover:text-white'
                       }`}
                     >
                       <span>{item.label}</span>
-                      <span className="text-[10px] text-slate-500">0{idx + 1}</span>
+                      <span className="font-mono text-[10px] text-slate-400">0{idx + 1}</span>
                     </a>
                   );
                 })}
               </div>
 
-              <div className="mt-4 flex flex-col gap-2.5 border-t border-slate-800/80 pt-4">
+              <div className="mt-4 flex flex-col gap-2.5 border-t border-white/10 pt-4">
                 {PROFILE.cvUrl && (
                   <a
                     href={PROFILE.cvUrl}
                     download="Yenuka_Gunarathna_CV.pdf"
-                    className="flex w-full items-center justify-center gap-2 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 font-mono text-xs font-semibold tracking-wider uppercase text-emerald-300 transition-colors hover:bg-emerald-500/20"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/35 bg-cyan-500/10 px-4 py-3 text-xs font-bold tracking-wider uppercase text-cyan-200 transition-colors hover:bg-cyan-500/20"
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />
                     Download CV (PDF)
@@ -234,9 +236,9 @@ export function Navbar() {
                     e.preventDefault();
                     handleNavClick('contact');
                   }}
-                  className="flex w-full items-center justify-center gap-2 rounded-md bg-emerald-500 px-4 py-3 font-mono text-xs font-semibold tracking-wider uppercase text-slate-950 transition-colors hover:bg-emerald-400"
+                  className="btn-aurora flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold tracking-wider uppercase text-slate-950"
                 >
-                  Let&apos;s Connect
+                  Hire / Let&apos;s Connect
                 </a>
               </div>
             </motion.div>

@@ -14,7 +14,7 @@ import { Skills } from './components/Skills';
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#05080F] text-slate-200">
+      <div className="relative min-h-screen text-slate-100">
         <Navbar />
         <main id="main-content">
           <Hero />
