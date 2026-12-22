@@ -1,38 +1,39 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Download, Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { HERO_FEATURED_BADGES } from '../data/badges';
 import { PROFILE } from '../data/profile';
 import { SecurityConsoleVisual } from './SecurityConsoleVisual';
 
 const VERIFIED_TRUST_STRIP = [
   {
-    label: '25+ Production Systems',
-    detail: 'Full-Stack & DevSecOps',
-    dot: 'bg-[#00E5FF]',
-    href: '#projects',
-  },
-  {
-    label: 'Intigriti (@yenuka_2006)',
-    detail: 'Freelance Security Researcher',
-    dot: 'bg-emerald-400',
-    href: 'https://app.intigriti.com/profile/yenuka_2006',
-  },
-  {
     label: 'Hack The Box',
-    detail: 'Script Kiddie · Lvl 34 · 27 Badges',
+    detail: 'Script Kiddie · Labs & Academy',
     dot: 'bg-lime-400',
     href: 'https://profile.hackthebox.com/profile/01a0cc21-2268-739f-9a96-1f65345930ca',
   },
   {
     label: 'TryHackMe',
-    detail: '17 Verified Badges (4 Epic)',
+    detail: 'Red & Blue Team Labs',
     dot: 'bg-rose-400',
     href: 'https://tryhackme.com/p/gunarathnayenuka',
+  },
+  {
+    label: 'Intigriti (@yenuka_2006)',
+    detail: 'Security Researcher',
+    dot: 'bg-emerald-400',
+    href: 'https://app.intigriti.com/profile/yenuka_2006',
   },
   {
     label: 'Kingston University',
     detail: 'BSc (Hons) Cyber Security',
     dot: 'bg-indigo-400',
     href: '#certifications',
+  },
+  {
+    label: 'Full-Stack & DevSecOps',
+    detail: 'Production Web Engineering',
+    dot: 'bg-[#00E5FF]',
+    href: '#projects',
   },
 ];
 
@@ -142,34 +143,51 @@ export function Hero() {
               {PROFILE.heroDescription}
             </motion.p>
 
-            {/* Signature Reference-Inspired High-Contrast Metrics + Technical Code Tags */}
+            {/* Visual Earned Security Badge Icon Showcase (Replaces plain numbers with real earned icons!) */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.22 }}
-              className="mt-6 flex flex-wrap items-center gap-8 border-y border-[#00E5FF]/20 py-4"
+              className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-[#00E5FF]/20 py-4"
             >
-              <div>
-                <p className="font-display text-3xl font-black leading-none text-white sm:text-4xl">
-                  44<span className="text-[#00E5FF]">+</span>
-                </p>
-                <p className="mt-1 font-display text-sm font-light tracking-[0.16em] uppercase text-[#00E5FF]">
-                  VERIFIED BADGES
-                </p>
+              <div className="flex items-center gap-3">
+                <div className="flex -space-x-2">
+                  {HERO_FEATURED_BADGES.map((badge) => (
+                    <a
+                      key={badge.id}
+                      href={badge.verifyUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      title={`${badge.title} — ${badge.topic}`}
+                      className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[#00E5FF]/45 bg-[#041E38] p-1.5 shadow-[0_0_16px_-4px_rgba(0,229,255,0.55)] transition-transform hover:z-10 hover:scale-110 hover:border-[#00E5FF]"
+                    >
+                      {badge.iconUrl && (
+                        <img
+                          src={badge.iconUrl}
+                          alt={badge.title}
+                          className="h-full w-full object-contain"
+                        />
+                      )}
+                    </a>
+                  ))}
+                </div>
+
+                <div>
+                  <a
+                    href="#certifications"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection('certifications');
+                    }}
+                    className="font-display text-sm font-bold text-white transition-colors hover:text-[#00E5FF]"
+                  >
+                    Verified Security Badges &amp; Credentials
+                  </a>
+                  <p className="font-mono text-[10.5px] text-[#7DF9FF]/85">
+                    Hack The Box · TryHackMe · Click to inspect all ↗
+                  </p>
+                </div>
               </div>
-
-              <div className="h-10 w-px bg-gradient-to-b from-transparent via-[#00E5FF]/50 to-transparent" />
-
-              <div>
-                <p className="font-display text-3xl font-black leading-none text-white sm:text-4xl">
-                  25<span className="text-[#00F5D4]">+</span>
-                </p>
-                <p className="mt-1 font-display text-sm font-light tracking-[0.16em] uppercase text-[#7DF9FF]">
-                  SYSTEMS SHIPPED
-                </p>
-              </div>
-
-              <div className="hidden h-10 w-px bg-gradient-to-b from-transparent via-[#00E5FF]/50 to-transparent sm:block" />
 
               <div className="hidden font-mono text-xs leading-relaxed text-sky-300/75 sm:block">
                 <p>tag:_&lt;AppSec&gt;_</p>

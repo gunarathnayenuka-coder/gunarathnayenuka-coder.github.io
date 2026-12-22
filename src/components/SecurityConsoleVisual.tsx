@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
-import { Award, Lock, ShieldCheck, Terminal as TerminalIcon } from 'lucide-react';
+import { Lock, ShieldCheck, Terminal as TerminalIcon } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { HERO_FEATURED_BADGES } from '../data/badges';
 import { PROFILE } from '../data/profile';
 
 interface TerminalEntry {
@@ -169,22 +170,29 @@ export function SecurityConsoleVisual() {
           </div>
         </motion.div>
 
-        {/* Bottom-Right Floating Verified Cyber Rank Pill */}
+        {/* Bottom-Right Floating Visual Badge Icons Pill (No plain numbers!) */}
         <motion.a
-          href="https://profile.hackthebox.com/profile/01a0cc21-2268-739f-9a96-1f65345930ca"
-          target="_blank"
-          rel="noreferrer"
+          href="#certifications"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.35 }}
-          className="surface-panel surface-panel-hover absolute right-0 -bottom-2 z-20 flex items-center gap-2.5 rounded-2xl border-[#00E5FF]/40 px-3.5 py-2 sm:-right-4 sm:bottom-4"
+          className="surface-panel surface-panel-hover absolute right-0 -bottom-2 z-20 flex items-center gap-2.5 rounded-2xl border-[#00E5FF]/40 px-3 py-2 sm:-right-4 sm:bottom-4"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#00E5FF]/25 to-[#0066FF]/30 text-[#00E5FF]">
-            <Award className="h-4 w-4" aria-hidden="true" />
-          </span>
+          <div className="flex -space-x-2">
+            {HERO_FEATURED_BADGES.slice(0, 3).map((b) => (
+              <span
+                key={b.id}
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#00E5FF]/45 bg-[#041E38] p-1"
+              >
+                {b.iconUrl && (
+                  <img src={b.iconUrl} alt={b.title} className="h-full w-full object-contain" />
+                )}
+              </span>
+            ))}
+          </div>
           <div className="leading-tight">
-            <p className="font-display text-xs font-bold text-white">44 Verified Badges</p>
-            <p className="font-mono text-[10px] text-emerald-300">27 HTB · 17 TryHackMe</p>
+            <p className="font-display text-xs font-bold text-white">Verified Badges</p>
+            <p className="font-mono text-[10px] text-[#7DF9FF]">HTB · TryHackMe ↗</p>
           </div>
         </motion.a>
       </div>

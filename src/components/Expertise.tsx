@@ -6,16 +6,16 @@ import { SectionHeader } from './SectionHeader';
 const RESEARCH_PLATFORMS = [
   {
     name: 'Hack The Box',
-    badge: 'Script Kiddie · Lvl 34 · 27 Badges',
+    badge: 'Script Kiddie · Labs & Academy',
     description:
-      '25 active HTB Labs challenges (Forensics, Hardware, Reversing, Crypto, Mobile, AI/ML), 5 DFIR Sherlocks, and 20 HTB Academy badges.',
+      'Active HTB Labs challenges (Forensics, Hardware, Reversing, Crypto, Mobile, AI/ML), DFIR Sherlocks, and verified HTB Academy badges.',
     href: 'https://profile.hackthebox.com/profile/01a0cc21-2268-739f-9a96-1f65345930ca',
     accent: 'border-lime-400/35 from-lime-400/14 via-emerald-500/8 to-transparent',
     tagColor: 'text-lime-300',
   },
   {
     name: 'TryHackMe',
-    badge: '17 Verified Badges · 4 Epic <1%',
+    badge: 'Red & Blue Team Labs',
     description:
       'Verified hands-on offensive, defensive, SOC simulator, Snort IDS, OSINT, log analysis, IaC security, and security engineering labs.',
     href: 'https://tryhackme.com/p/gunarathnayenuka',
@@ -215,9 +215,12 @@ export function Expertise() {
                 Hack The Box, TryHackMe, Intigriti &amp; Applied Security Platforms
               </h3>
             </div>
-            <span className="rounded-full border border-emerald-400/35 bg-emerald-500/12 px-3.5 py-1 font-mono text-[10.5px] font-semibold tracking-wider uppercase text-emerald-200">
-              44 Verified Platform Badges
-            </span>
+            <a
+              href="#certifications"
+              className="rounded-full border border-[#00E5FF]/40 bg-[#00E5FF]/12 px-3.5 py-1 font-mono text-[10.5px] font-semibold tracking-wider uppercase text-[#7DF9FF] transition-colors hover:bg-[#00E5FF]/20"
+            >
+              View Earned Badge Icons ↓
+            </a>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
