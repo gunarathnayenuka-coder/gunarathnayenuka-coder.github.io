@@ -62,8 +62,8 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-[#00E5FF]/20 bg-[#02162B]/90 backdrop-blur-xl shadow-[0_12px_36px_-16px_rgba(0,229,255,0.35)]'
-          : 'border-b border-[#00E5FF]/10 bg-[#02162B]/65 backdrop-blur-md'
+          ? 'border-b border-slate-800/80 bg-[#070D1A]/90 backdrop-blur-xl shadow-[0_12px_32px_-16px_rgba(2,6,23,0.9)]'
+          : 'border-b border-white/5 bg-[#070D1A]/65 backdrop-blur-md'
       }`}
     >
       <a
@@ -167,7 +167,7 @@ export function Navbar() {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn Profile"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#00E5FF] text-[#021428] shadow-[0_0_16px_-2px_rgba(0,229,255,0.8)] transition-transform hover:scale-105"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-sky-400/35 bg-sky-400/15 text-sky-200 transition-all hover:border-sky-300 hover:bg-sky-400/25 hover:text-white"
             >
               <LinkedInIcon className="h-4 w-4" />
             </a>
@@ -176,7 +176,7 @@ export function Navbar() {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub Profile"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#00E5FF] text-[#021428] shadow-[0_0_16px_-2px_rgba(0,229,255,0.8)] transition-transform hover:scale-105"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-sky-400/35 bg-sky-400/15 text-sky-200 transition-all hover:border-sky-300 hover:bg-sky-400/25 hover:text-white"
             >
               <GitHubIcon className="h-4 w-4" />
             </a>

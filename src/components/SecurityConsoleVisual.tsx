@@ -11,7 +11,7 @@ interface TerminalEntry {
 
 const COMMAND_RESPONSES: Record<string, string[]> = {
   whoami: [
-    'Yenuka Gunarathna — Colombo, Sri Lanka',
+    'Yenuka Gunarathna — On-site · Remote · Hybrid (Sri Lanka)',
     'BSc (Hons) Cyber Security & Digital Forensics · Kingston University',
     '25+ Production Web Systems · Intigriti Researcher (@yenuka_2006)',
   ],
@@ -74,9 +74,9 @@ export function SecurityConsoleVisual() {
     <div className="relative mx-auto flex w-full max-w-[540px] flex-col items-center">
       {/* Giant Glowing Circular Neon Portal Centerpiece */}
       <div className="relative flex aspect-square w-full max-w-[430px] items-center justify-center sm:max-w-[465px]">
-        {/* Ambient Electric Blue & Cyan Halo */}
+        {/* Ambient Soft Sky & Indigo Halo */}
         <div
-          className="pointer-events-none absolute -inset-6 rounded-full bg-gradient-to-tr from-[#0066FF]/35 via-[#00E5FF]/25 to-[#00F5D4]/25 blur-3xl"
+          className="pointer-events-none absolute -inset-6 rounded-full bg-gradient-to-tr from-indigo-500/20 via-sky-400/15 to-teal-400/15 blur-3xl"
           aria-hidden="true"
         />
 
@@ -91,14 +91,14 @@ export function SecurityConsoleVisual() {
             cy="250"
             r="242"
             fill="none"
-            stroke="#00E5FF"
-            strokeOpacity="0.32"
+            stroke="#38BDF8"
+            strokeOpacity="0.24"
             strokeWidth="1.2"
             strokeDasharray="10 14"
           />
-          <circle cx="250" cy="8" r="4" fill="#00E5FF" />
-          <circle cx="492" cy="250" r="3.5" fill="#00F5D4" />
-          <circle cx="250" cy="492" r="3.5" fill="#38BDF8" />
+          <circle cx="250" cy="8" r="3.5" fill="#38BDF8" />
+          <circle cx="492" cy="250" r="3" fill="#2DD4BF" />
+          <circle cx="250" cy="492" r="3" fill="#818CF8" />
         </svg>
 
         {/* Inner Counter-Rotating Technical Arc Ring */}
@@ -112,61 +112,59 @@ export function SecurityConsoleVisual() {
             cy="250"
             r="244"
             fill="none"
-            stroke="#0084FF"
-            strokeOpacity="0.45"
-            strokeWidth="2"
+            stroke="#818CF8"
+            strokeOpacity="0.28"
+            strokeWidth="1.6"
             strokeDasharray="70 110 25 90"
           />
         </svg>
 
-        {/* Luminous Neon-Ringed Circular Portal with Bespoke 3D Holographic Cyber Core */}
-        <div className="portal-ring-glow relative h-full w-full overflow-hidden rounded-full border-2 border-[#00E5FF]/90 bg-[#03192F]">
+        {/* Luminous Soft-Ringed Circular Portal with Bespoke 3D Holographic Cyber Core */}
+        <div className="portal-ring-glow relative h-full w-full overflow-hidden rounded-full border border-sky-400/55 bg-[#091224]">
           <img
             src="./images/cyber-core.jpg"
             alt="3D Holographic Glassmorphic Cyber Security Shield & Defense Rings"
-            className="h-full w-full scale-[1.18] object-cover object-center brightness-110 contrast-105"
+            className="h-full w-full scale-[1.18] object-cover object-center brightness-105 contrast-105"
           />
-          {/* Subtle Sapphire-Cyan Rim Vignette & Optical Lens Sheen */}
+          {/* Soft Midnight-Slate Rim Vignette */}
           <div
-            className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-tr from-[#021428]/55 via-transparent to-[#00E5FF]/15"
+            className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-tr from-[#070D1A]/55 via-transparent to-sky-400/10"
             aria-hidden="true"
           />
           <div
-            className="light-flare pointer-events-none absolute -inset-10 opacity-45"
+            className="light-flare pointer-events-none absolute -inset-10 opacity-35"
             aria-hidden="true"
           />
         </div>
 
-        {/* Signature Glowing Neon Padlock Emblem on Lower-Left Rim (Inspired by reference, elevated!) */}
+        {/* Signature Soft-Glow Padlock Emblem on Lower-Left Rim */}
         <motion.div
-          animate={{ y: [0, -6, 0] }}
-          transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-          className="padlock-glow absolute bottom-8 -left-2 z-20 flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#00E5FF]/80 bg-[#031D38]/90 backdrop-blur-xl sm:bottom-10 sm:-left-5 sm:h-24 sm:w-24"
+          animate={{ y: [0, -5, 0] }}
+          transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+          className="padlock-glow absolute bottom-8 -left-2 z-20 flex h-20 w-20 items-center justify-center rounded-full border border-sky-400/55 bg-[#0D172B]/92 backdrop-blur-xl sm:bottom-10 sm:-left-5 sm:h-24 sm:w-24"
           aria-hidden="true"
         >
-          <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#00E5FF]/40 bg-[#00E5FF]/12 sm:h-16 sm:w-16">
-            <Lock className="h-8 w-8 text-[#00E5FF] drop-shadow-[0_0_12px_rgba(0,229,255,0.95)] sm:h-9 sm:w-9" />
+          <div className="flex h-14 w-14 items-center justify-center rounded-full border border-sky-400/30 bg-sky-400/10 sm:h-16 sm:w-16">
+            <Lock className="h-7 w-7 text-sky-300 drop-shadow-[0_0_10px_rgba(56,189,248,0.65)] sm:h-8 sm:w-8" />
           </div>
         </motion.div>
 
-        {/* Top-Right Floating Glass Candidate Badge (With Avatar) */}
+        {/* Top-Right Floating Glass Availability Badge (On-site · Remote · Hybrid + Clean YG Shield Emblem) */}
         <motion.div
           initial={{ opacity: 0, x: 14 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.55, delay: 0.25 }}
-          className="surface-panel absolute -top-1 right-0 z-20 flex items-center gap-2.5 rounded-full border-[#00E5FF]/45 py-1.5 pr-3.5 pl-1.5 shadow-[0_12px_32px_-8px_rgba(0,229,255,0.4)] sm:top-2 sm:-right-4"
+          className="surface-panel absolute -top-1 right-0 z-20 flex items-center gap-2.5 rounded-full border-sky-400/30 py-1.5 pr-4 pl-2 shadow-[0_12px_28px_-10px_rgba(15,23,42,0.85)] sm:top-2 sm:-right-4"
         >
-          <div className="relative h-9 w-9 shrink-0 rounded-full bg-gradient-to-tr from-[#00F5D4] to-[#0084FF] p-[1.5px]">
-            <img
-              src={PROFILE.avatarUrl}
-              alt={PROFILE.name}
-              className="h-full w-full rounded-full bg-[#021428] object-cover"
-            />
-            <span className="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full border-2 border-[#031D38] bg-emerald-400" />
+          <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-teal-400 via-sky-400 to-indigo-500 p-[1.5px]">
+            <div className="flex h-full w-full items-center justify-center rounded-full bg-[#0A1324] font-display text-xs font-extrabold text-sky-200">
+              {PROFILE.monogram}
+            </div>
+            <span className="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full border-2 border-[#0B1528] bg-emerald-400" />
           </div>
           <div className="leading-tight">
             <p className="font-display text-xs font-bold text-white">Open to Hiring</p>
-            <p className="font-mono text-[10px] text-[#00E5FF]">Colombo · Remote</p>
+            <p className="font-mono text-[10px] text-sky-300">On-site · Remote · Hybrid</p>
           </div>
         </motion.div>
 

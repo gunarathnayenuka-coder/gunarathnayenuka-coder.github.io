@@ -20,7 +20,7 @@ export function Footer() {
   const configuredChannels = PROFILE.contacts.filter((c) => c.configured && c.href);
 
   return (
-    <footer className="border-t border-[#00E5FF]/20 bg-[#021020]">
+    <footer className="border-t border-slate-800/80 bg-[#050A14]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
         <div className="grid gap-10 md:grid-cols-12 md:items-start">
           {/* Brand & Identity */}

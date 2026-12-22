@@ -61,7 +61,7 @@ export const PROFILE = {
   name: 'Yenuka Gunarathna',
   degreeBadge: 'BSc (Hons) Cyber Security & Digital Forensics',
   role: 'Cybersecurity Engineer | DevOps & Full-Stack Developer',
-  location: 'Colombo, Sri Lanka',
+  location: 'On-site · Remote · Hybrid',
   avatarUrl: 'https://github.com/gunarathnayenuka-coder.png',
   heroHeadlineLine1: 'SECURING DIGITAL SYSTEMS.',
   heroHeadlineLine2: "ENGINEERING WHAT'S NEXT.",

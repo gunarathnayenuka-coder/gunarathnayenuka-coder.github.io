@@ -54,13 +54,13 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      {/* Biometric Fingerprint Watermark SVG (Inspired by reference, elevated!) */}
+      {/* Subtle Biometric Fingerprint Watermark SVG */}
       <svg
         viewBox="0 0 320 320"
-        className="pointer-events-none absolute top-14 left-[36%] hidden h-[340px] w-[340px] opacity-[0.14] lg:block"
+        className="pointer-events-none absolute top-14 left-[36%] hidden h-[340px] w-[340px] opacity-[0.07] lg:block"
         aria-hidden="true"
       >
-        <g fill="none" stroke="#00E5FF" strokeWidth="2.4" strokeLinecap="round">
+        <g fill="none" stroke="#94A3B8" strokeWidth="2.2" strokeLinecap="round">
           <path d="M160 40 C95 40 48 90 48 158 C48 210 66 250 96 280" />
           <path d="M160 62 C108 62 70 104 70 158 C70 202 86 238 114 266" />
           <path d="M160 84 C122 84 92 117 92 158 C92 194 106 226 132 252" />
@@ -71,39 +71,39 @@ export function Hero() {
           <path d="M160 84 C198 84 228 117 228 158 C228 186 216 212 194 234" />
           <path d="M160 106 C185 106 206 130 206 158 C206 178 196 198 178 218" />
         </g>
-        <circle cx="160" cy="158" r="14" fill="#00E5FF" fillOpacity="0.45" />
+        <circle cx="160" cy="158" r="14" fill="#38BDF8" fillOpacity="0.3" />
       </svg>
 
-      {/* Diagonal Optical Light Beams */}
+      {/* Soft Ambient Light Beams */}
       <div
-        className="light-flare pointer-events-none absolute -top-20 left-[20%] h-[520px] w-40 rotate-[24deg] opacity-35"
+        className="light-flare pointer-events-none absolute -top-20 left-[20%] h-[520px] w-40 rotate-[24deg] opacity-25"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute top-24 left-0 h-72 w-72 rounded-full bg-[#00E5FF]/15 blur-[110px]"
+        className="pointer-events-none absolute top-24 left-0 h-72 w-72 rounded-full bg-indigo-500/10 blur-[110px]"
         aria-hidden="true"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
-          {/* Left Column — Signature Bold/Light Titillium Web Cyber Identity */}
+          {/* Left Column — Refined Bold/Light Titillium Web Cyber Identity */}
           <div className="lg:col-span-6">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="mb-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-[#00E5FF]/40 bg-[#042442]/80 px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#7DF9FF] shadow-[0_0_24px_-6px_rgba(0,229,255,0.45)]"
+              className="mb-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-slate-700/80 bg-slate-900/75 px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wider text-sky-200"
             >
-              <span className="h-2 w-2 rounded-full bg-[#00E5FF] shadow-[0_0_10px_#00E5FF]" />
-              <span>TECHNOLOGICAL PROTECTION &amp; ENGINEERING</span>
-              <span className="hidden text-sky-400/50 sm:inline">•</span>
-              <span className="hidden items-center gap-1 text-white sm:inline-flex">
-                <MapPin className="h-3 w-3 text-[#00E5FF]" aria-hidden="true" />
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              <span>CYBER SECURITY &amp; SYSTEMS ENGINEERING</span>
+              <span className="hidden text-slate-600 sm:inline">•</span>
+              <span className="hidden items-center gap-1 text-slate-200 sm:inline-flex">
+                <MapPin className="h-3 w-3 text-sky-300" aria-hidden="true" />
                 {PROFILE.location}
               </span>
             </motion.div>
 
-            {/* Iconic Reference-Inspired Bold + Light Electric Cyan Display Headline */}
+            {/* Refined Eye-Friendly Bold + Light Display Headline */}
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -111,26 +111,26 @@ export function Hero() {
               className="font-display text-5xl leading-[1.02] tracking-tight sm:text-6xl lg:text-[4.25rem]"
             >
               <span className="text-cyber-glow font-black">Cyber</span>{' '}
-              <span className="font-light text-[#7DF9FF]">Security</span>
+              <span className="font-light text-slate-200">Security</span>
             </motion.h1>
 
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.1 }}
-              className="mt-2 font-display text-lg font-semibold tracking-[0.16em] uppercase text-white sm:text-2xl"
+              className="mt-2 font-display text-lg font-semibold tracking-[0.14em] uppercase text-white sm:text-2xl"
             >
               {PROFILE.name}{' '}
-              <span className="font-light text-[#00E5FF]">· Engineer &amp; DevSecOps</span>
+              <span className="font-light text-sky-300">· Engineer &amp; DevSecOps</span>
             </motion.p>
 
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.14 }}
-              className="mt-2 inline-flex items-center gap-2 font-mono text-xs text-[#7DF9FF]/90"
+              className="mt-2 inline-flex items-center gap-2 font-mono text-xs text-slate-300"
             >
-              <ShieldCheck className="h-4 w-4 text-[#00F5D4]" aria-hidden="true" />
+              <ShieldCheck className="h-4 w-4 text-teal-400" aria-hidden="true" />
               <span>{PROFILE.degreeBadge} · Kingston University</span>
             </motion.p>
 
