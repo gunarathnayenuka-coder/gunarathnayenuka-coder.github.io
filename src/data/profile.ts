@@ -35,7 +35,10 @@ export interface VerifiedCredential {
   issuer: string;
   date?: string;
   detail?: string;
+  credentialId?: string;
   credentialUrl?: string;
+  certificatePdfUrl?: string;
+  badgeImageUrl?: string;
 }
 
 export interface ApproachStep {
@@ -85,9 +88,9 @@ export const PROFILE = {
     },
     {
       index: '02',
-      title: 'Authorized Bug Bounty & Security Testing',
+      title: 'Certified Ethical & AppSec Practice',
       description:
-        'Freelance Security Researcher on Intigriti (@yenuka_2006) alongside 44 verified hands-on badges across Hack The Box (Script Kiddie · Lvl 34) and TryHackMe.',
+        'Cisco Ethical Hacker & Introduction to Cybersecurity Credly credentials alongside Intigriti research (@yenuka_2006) and verified Hack The Box & TryHackMe badges.',
     },
     {
       index: '03',
@@ -238,13 +241,39 @@ export const PROFILE = {
   ] as ApproachStep[],
 
   credentialCategories: [
+    'Certification',
     'Education',
     'Security Training',
-    'Technical Courses',
     'Workshops & Leadership',
   ] as const,
 
   verifiedCredentials: [
+    {
+      id: 'cisco-ethical-hacker',
+      category: 'Certification',
+      title: 'Ethical Hacker — Cisco Networking Academy',
+      issuer: 'Cisco · Verified via Credly',
+      date: 'Issued Dec 22, 2026',
+      detail:
+        'Methodological penetration testing, information gathering, vulnerability scanning, wired/wireless/web/cloud/IoT exploitation, post-exploitation, and pentest reporting.',
+      credentialId: '577b93d4-75cc-4bd9-99e1-b581123b52fc',
+      credentialUrl: 'https://www.credly.com/badges/577b93d4-75cc-4bd9-99e1-b581123b52fc/public_url',
+      certificatePdfUrl: './certificates/Cisco_Ethical_Hacker_Certificate.pdf',
+      badgeImageUrl: 'https://images.credly.com/size/680x680/images/242902b5-f527-42ad-865e-977c9e1b5b58/image.png',
+    },
+    {
+      id: 'cisco-intro-cybersecurity',
+      category: 'Certification',
+      title: 'Introduction to Cybersecurity — Cisco Networking Academy',
+      issuer: 'Cisco · Verified via Credly',
+      date: 'Issued Dec 22, 2026',
+      detail:
+        'Cybersecurity fundamentals, threat actors, attack concepts, organizational data defense, network safeguards, and security engineering practices.',
+      credentialId: '9cee3ed2-a91a-414e-ab26-c7f223da858f',
+      credentialUrl: 'https://www.credly.com/badges/9cee3ed2-a91a-414e-ab26-c7f223da858f/public_url',
+      certificatePdfUrl: './certificates/Cisco_Introduction_to_Cybersecurity_Certificate.pdf',
+      badgeImageUrl: 'https://images.credly.com/size/680x680/images/af8c6b4e-fc31-47c4-8dcb-eb7a2065dc5b/I2CS__1_.png',
+    },
     {
       id: 'bsc-kingston',
       category: 'Education',

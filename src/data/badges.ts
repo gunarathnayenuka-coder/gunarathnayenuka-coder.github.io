@@ -1,4 +1,4 @@
-export type BadgePlatform = 'htb-academy' | 'tryhackme' | 'htb-labs';
+export type BadgePlatform = 'cisco' | 'htb-academy' | 'tryhackme' | 'htb-labs';
 
 export interface EarnedBadge {
   id: string;
@@ -7,10 +7,30 @@ export interface EarnedBadge {
   platform: BadgePlatform;
   iconUrl?: string;
   verifyUrl: string;
-  tier?: 'Epic' | 'Rare' | 'Common' | 'Academy' | 'Labs';
+  tier?: 'Epic' | 'Rare' | 'Common' | 'Academy' | 'Labs' | 'Cisco';
 }
 
 export const EARNED_BADGES: EarnedBadge[] = [
+  // Verified Cisco Networking Academy Credly Badges (Issued Dec 22, 2026)
+  {
+    id: 'cisco-ethical-hacker',
+    title: 'Ethical Hacker',
+    topic: 'Cisco · PenTesting',
+    platform: 'cisco',
+    tier: 'Cisco',
+    iconUrl: 'https://images.credly.com/size/680x680/images/242902b5-f527-42ad-865e-977c9e1b5b58/image.png',
+    verifyUrl: 'https://www.credly.com/badges/577b93d4-75cc-4bd9-99e1-b581123b52fc/public_url',
+  },
+  {
+    id: 'cisco-intro-cybersecurity',
+    title: 'Intro to Cybersecurity',
+    topic: 'Cisco · Security Core',
+    platform: 'cisco',
+    tier: 'Cisco',
+    iconUrl: 'https://images.credly.com/size/680x680/images/af8c6b4e-fc31-47c4-8dcb-eb7a2065dc5b/I2CS__1_.png',
+    verifyUrl: 'https://www.credly.com/badges/9cee3ed2-a91a-414e-ab26-c7f223da858f/public_url',
+  },
+
   // Verified Hack The Box Academy Badges (Official Icons & Verification URLs)
   {
     id: 'htb-matrix-operative',
@@ -350,12 +370,12 @@ export const EARNED_BADGES: EarnedBadge[] = [
 ];
 
 export const HERO_FEATURED_BADGES = [
-  EARNED_BADGES[0], // Matrix Operative (HTB)
-  EARNED_BADGES[6], // Hunt the Bug (HTB)
-  EARNED_BADGES[1], // Chainbreaker (HTB)
-  EARNED_BADGES[22], // Adversarial Defence (THM)
-  EARNED_BADGES[23], // SOC Level-Up (THM)
-  EARNED_BADGES[24], // NoScopeRCE (THM)
+  EARNED_BADGES[0], // Ethical Hacker (Cisco Credly)
+  EARNED_BADGES[1], // Intro to Cybersecurity (Cisco Credly)
+  EARNED_BADGES[2], // Matrix Operative (HTB)
+  EARNED_BADGES[8], // Hunt the Bug (HTB)
+  EARNED_BADGES[24], // Adversarial Defence (THM)
+  EARNED_BADGES[26], // NoScopeRCE (THM)
 ];
 
 export const HTB_LABS_ACHIEVEMENTS = [

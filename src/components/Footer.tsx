@@ -76,6 +76,15 @@ export function Footer() {
                 Connect
               </p>
               <div className="mt-3 flex items-center gap-2.5">
+                <a
+                  href="https://www.credly.com/users/yenuka-gunarathna"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Credly Certifications"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/5 font-mono text-[10px] font-bold text-slate-300 transition-all hover:border-sky-400/50 hover:bg-sky-500/15 hover:text-sky-200"
+                >
+                  CR
+                </a>
                 {configuredChannels.map((channel) => {
                   const Icon = SOCIAL_ICONS[channel.id];
                   const isExternal = channel.href && !channel.href.startsWith('mailto:');

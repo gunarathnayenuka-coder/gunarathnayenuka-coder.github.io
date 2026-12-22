@@ -138,6 +138,21 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         onSelect: () => jumpTo('contact'),
       },
       {
+        id: 'ext-credly',
+        label: 'Open Credly Verified Profile (Cisco Certifications)',
+        subtitle: 'Ethical Hacker & Introduction to Cybersecurity badges',
+        category: 'External',
+        icon: ExternalLink,
+        onSelect: () => {
+          window.open(
+            'https://www.credly.com/users/yenuka-gunarathna',
+            '_blank',
+            'noopener,noreferrer'
+          );
+          onClose();
+        },
+      },
+      {
         id: 'ext-htb',
         label: 'Open Live Hack The Box Profile (@Yenuka111)',
         subtitle: 'Verify HTB Labs & Academy achievements',

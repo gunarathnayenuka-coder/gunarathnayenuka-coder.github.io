@@ -41,11 +41,11 @@ const RESEARCH_PLATFORMS = [
     tagColor: 'text-orange-300',
   },
   {
-    name: 'Cisco Networking',
-    badge: 'Network Defense',
+    name: 'Cisco Credly',
+    badge: 'Ethical Hacker & Intro to Cyber',
     description:
-      'Foundational TCP/IP routing, DNS architecture, packet inspection, and network defense fundamentals.',
-    href: 'https://www.cisco.com',
+      'Verified Cisco Networking Academy credentials via Credly covering ethical hacking, pentesting, and network defense.',
+    href: 'https://www.credly.com/users/yenuka-gunarathna',
     accent: 'border-sky-400/35 from-sky-500/15 via-blue-500/8 to-transparent',
     tagColor: 'text-sky-300',
   },

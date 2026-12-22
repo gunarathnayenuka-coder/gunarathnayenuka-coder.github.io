@@ -184,7 +184,7 @@ export function Hero() {
                     Official Earned Security Badges
                   </a>
                   <p className="font-mono text-[10px] text-sky-300/85">
-                    Hack The Box · TryHackMe · Inspect Vault ↓
+                    Cisco Credly · Hack The Box · TryHackMe ↓
                   </p>
                 </div>
               </div>

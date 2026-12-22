@@ -22,10 +22,10 @@ const COMMAND_RESPONSES: Record<string, string[]> = {
     '[04] Full-Stack Builds -> React, Next.js, TypeScript, Python/FastAPI, Node.js',
   ],
   labs: [
+    'Cisco Credly :: Ethical Hacker & Intro to Cybersecurity (Verified)',
     'Hack The Box :: @Yenuka111 — Script Kiddie (Lvl 34 Skilled · 27 Badges)',
     'TryHackMe    :: @gunarathnayenuka — 17 Verified Badges (4 Epic <1%)',
     'Intigriti    :: @yenuka_2006 — Active Web & API Security Researcher',
-    'PortSwigger  :: Deep OWASP Exploitation & Cisco Network Defense',
   ],
   tools: [
     'Security : Burp Suite, OWASP ZAP, Nmap, Wireshark, Nikto, Wazuh, Kali',
