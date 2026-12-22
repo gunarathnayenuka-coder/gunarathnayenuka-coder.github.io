@@ -1,82 +1,208 @@
-import { motion } from 'framer-motion';
-import { ArrowRight, Download } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, Download, Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { HERO_FEATURED_BADGES } from '../data/badges';
 import { PROFILE } from '../data/profile';
 import { BadgeMarqueeRibbon } from './BadgeMarqueeRibbon';
+import { SecurityConsoleVisual } from './SecurityConsoleVisual';
 
-const HERO_EDITORIAL_CARDS = [
-  {
-    index: '01',
-    tag: 'APPSEC & OWASP',
-    code: 'YG · 01/03',
-    title: 'Web & API Security',
-    image: './images/cyber-core.jpg',
-    borderColor: '#ff6b35',
-  },
-  {
-    index: '02',
-    tag: 'DEVSECOPS & CLOUD',
-    code: 'YG · 02/03',
-    title: 'Hardened Infrastructure',
-    image: './images/cloud-devsecops.jpg',
-    borderColor: '#10b981',
-  },
+const CYCLING_SPECIALTIES = [
+  'Application & API Security (OWASP)',
+  'Authorized Bug Bounty & Pentesting',
+  'Linux Hardening & Cloud DevSecOps',
+  'Full-Stack Systems Architecture',
 ];
 
-const SPECTRUM_DOTS = ['#ff6b35', '#e63946', '#f59e0b', '#10b981', '#0ea5e9'];
-
 export function Hero() {
+  const [roleIdx, setRoleIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setRoleIdx((prev) => (prev + 1) % CYCLING_SPECIALTIES.length);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, []);
+
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section id="home" className="relative bg-white pt-20">
-      <div className="bg-swiss-grid relative mx-auto flex min-h-[calc(100vh-5rem)] max-w-7xl flex-col justify-between px-5 pt-10 pb-8 sm:px-8 lg:px-12 lg:pt-14">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left 50% — Monumental Swiss-Editorial Solid + Hollow Stroke Typography */}
+    <section
+      id="home"
+      className="relative overflow-hidden pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-28 lg:pb-22"
+    >
+      {/* Signature Hexagonal Honeycomb Mesh Backdrop */}
+      <div
+        className="bg-hex-mesh pointer-events-none absolute inset-0 opacity-85 [mask-image:radial-gradient(ellipse_90%_80%_at_50%_35%,#000_55%,transparent_100%)]"
+        aria-hidden="true"
+      />
+
+      {/* Subtle Biometric Fingerprint Watermark SVG */}
+      <svg
+        viewBox="0 0 320 320"
+        className="pointer-events-none absolute top-16 left-[35%] hidden h-[360px] w-[360px] opacity-[0.07] lg:block"
+        aria-hidden="true"
+      >
+        <g fill="none" stroke="#7DD3FC" strokeWidth="2.2" strokeLinecap="round">
+          <path d="M160 40 C95 40 48 90 48 158 C48 210 66 250 96 280" />
+          <path d="M160 62 C108 62 70 104 70 158 C70 202 86 238 114 266" />
+          <path d="M160 84 C122 84 92 117 92 158 C92 194 106 226 132 252" />
+          <path d="M160 106 C135 106 114 130 114 158 C114 186 126 212 148 236" />
+          <path d="M160 128 C147 128 136 141 136 158 C136 178 148 198 166 218" />
+          <path d="M160 40 C225 40 272 90 272 158 C272 198 258 232 234 260" />
+          <path d="M160 62 C212 62 250 104 250 158 C250 192 238 222 214 246" />
+          <path d="M160 84 C198 84 228 117 228 158 C228 186 216 212 194 234" />
+          <path d="M160 106 C185 106 206 130 206 158 C206 178 196 198 178 218" />
+        </g>
+        <circle cx="160" cy="158" r="14" fill="#38BDF8" fillOpacity="0.3" />
+      </svg>
+
+      {/* Soft Ambient Light Beams */}
+      <div
+        className="light-flare pointer-events-none absolute -top-20 left-[20%] h-[520px] w-40 rotate-[24deg] opacity-25"
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* Left Column — Modern Approachable SaaS + Cyber Identity */}
           <div className="lg:col-span-6">
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="mb-5 font-mono text-[11px] font-medium tracking-[0.38em] uppercase text-[#111111]/50"
+              className="mb-5 inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wider text-sky-200 backdrop-blur-md"
             >
-              CYBER SECURITY · DEVOPS · FULL-STACK
-            </motion.p>
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-teal-400" />
+              </span>
+              <span>OPEN TO OPPORTUNITIES</span>
+              <span className="text-slate-600">•</span>
+              <span className="inline-flex items-center gap-1 text-slate-200">
+                <MapPin className="h-3 w-3 text-sky-300" aria-hidden="true" />
+                {PROFILE.location}
+              </span>
+            </motion.div>
 
+            {/* Clean Modern Geometric Bold + Light Display Headline */}
             <motion.h1
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.52, delay: 0.05 }}
-              className="font-display text-[3.4rem] leading-[0.94] font-black tracking-[-0.05em] uppercase sm:text-[5rem] xl:text-[6.2rem]"
+              transition={{ duration: 0.5, delay: 0.05 }}
+              className="font-display text-5xl leading-[1.05] tracking-normal sm:text-6xl lg:text-[4.35rem]"
             >
-              <span className="block text-[#111111]">CYBER</span>
-              <span className="text-stroke-dark mt-1 block">SECURITY</span>
-              <span className="mt-1 block text-[#ff6b35]">ENGINEER.</span>
+              <span className="text-cyber-glow font-extrabold">Cyber</span>{' '}
+              <span className="font-light text-slate-100">Security</span>
             </motion.h1>
 
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.14 }}
-              className="mt-7 max-w-lg"
+              transition={{ duration: 0.45, delay: 0.1 }}
+              className="mt-2.5 flex flex-wrap items-center gap-2"
             >
-              <p className="text-[11px] font-bold tracking-[0.26em] uppercase text-[#111111]">
-                {PROFILE.name} — {PROFILE.degreeBadge}
-              </p>
-              <p className="mt-3 text-[15px] leading-relaxed text-[#111111]/65 sm:text-base">
-                {PROFILE.heroDescription}
-              </p>
+              <span className="font-display text-xl font-bold tracking-wide text-white sm:text-2xl">
+                {PROFILE.name}
+              </span>
+              <span className="text-slate-500">·</span>
+              <div className="relative h-7 overflow-hidden">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={CYCLING_SPECIALTIES[roleIdx]}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -12 }}
+                    transition={{ duration: 0.28 }}
+                    className="block font-display text-base font-medium text-sky-300 sm:text-lg"
+                  >
+                    {CYCLING_SPECIALTIES[roleIdx]}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
             </motion.div>
 
-            {/* Primary Editorial CTAs */}
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.14 }}
+              className="mt-2 inline-flex items-center gap-2 rounded-lg border border-indigo-400/25 bg-indigo-500/10 px-3 py-1 font-mono text-xs text-indigo-200"
+            >
+              <ShieldCheck className="h-3.5 w-3.5 text-teal-300" aria-hidden="true" />
+              <span>{PROFILE.degreeBadge} · Kingston University</span>
+            </motion.p>
+
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.18 }}
+              className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base"
+            >
+              {PROFILE.heroDescription}
+            </motion.p>
+
+            {/* Official Earned Security Badge Icon Dock */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.2 }}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
+              transition={{ duration: 0.45, delay: 0.22 }}
+              className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 backdrop-blur-md"
+            >
+              <div className="flex items-center gap-3">
+                <div className="flex -space-x-2">
+                  {HERO_FEATURED_BADGES.map((badge) => (
+                    <a
+                      key={badge.id}
+                      href={badge.verifyUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      title={`${badge.title} — ${badge.topic}`}
+                      className="relative flex h-10 w-10 items-center justify-center rounded-full border border-sky-400/35 bg-[#0A1528] p-1.5 shadow-md transition-transform hover:z-10 hover:scale-115 hover:border-sky-300"
+                    >
+                      {badge.iconUrl && (
+                        <img
+                          src={badge.iconUrl}
+                          alt={badge.title}
+                          className="h-full w-full object-contain"
+                        />
+                      )}
+                    </a>
+                  ))}
+                </div>
+
+                <div>
+                  <a
+                    href="#certifications"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection('certifications');
+                    }}
+                    className="font-display text-xs font-bold text-white transition-colors hover:text-sky-300 sm:text-sm"
+                  >
+                    Official Earned Security Badges
+                  </a>
+                  <p className="font-mono text-[10px] text-sky-300/85">
+                    Hack The Box · TryHackMe · Inspect Vault ↓
+                  </p>
+                </div>
+              </div>
+
+              <span
+                className="hidden font-mono text-xs text-slate-400 sm:inline"
+                aria-hidden="true"
+              >
+                &lt;AppSec /&gt;
+              </span>
+            </motion.div>
+
+            {/* Primary Pill CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.26 }}
+              className="mt-6 flex flex-wrap items-center gap-3"
             >
               <a
                 href="#projects"
@@ -84,11 +210,11 @@ export function Hero() {
                   e.preventDefault();
                   scrollToSection('projects');
                 }}
-                className="group inline-flex items-center gap-3 bg-[#111111] px-7 py-4 text-[11px] font-bold tracking-[0.28em] uppercase text-white transition-colors hover:bg-[#ff6b35]"
+                className="btn-aurora group inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-xs font-extrabold tracking-[0.14em] uppercase text-slate-950 sm:px-7 sm:py-3.5"
               >
-                Explore Work
+                Explore Projects
                 <ArrowRight
-                  className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </a>
@@ -97,128 +223,41 @@ export function Hero() {
                 <a
                   href={PROFILE.cvUrl}
                   download="Yenuka_Gunarathna_CV.pdf"
-                  className="inline-flex items-center gap-2.5 border border-[#111111]/20 bg-white px-6 py-4 text-[11px] font-bold tracking-[0.26em] uppercase text-[#111111] transition-colors hover:border-[#111111] hover:bg-[#fafaf8]"
+                  className="inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-sky-400/10 px-5 py-3 font-display text-xs font-bold tracking-[0.12em] uppercase text-sky-200 transition-all hover:border-sky-300 hover:bg-sky-400/20 hover:text-white sm:py-3.5"
                 >
-                  <Download className="h-3.5 w-3.5 text-[#ff6b35]" aria-hidden="true" />
+                  <Download className="h-4 w-4 text-sky-300" aria-hidden="true" />
                   Download CV
                 </a>
               )}
-            </motion.div>
 
-            {/* Compact Earned Official Badge Icons Preview */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.26 }}
-              className="mt-8 inline-flex flex-wrap items-center gap-3.5 rounded-xl border border-[#111111]/10 bg-[#fafaf8] px-4 py-2.5"
-            >
-              <div className="flex -space-x-1.5">
-                {HERO_FEATURED_BADGES.map((b) => (
-                  <a
-                    key={b.id}
-                    href={b.verifyUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    title={`${b.title} — ${b.topic}`}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#111111] p-1 shadow-xs transition-transform hover:z-10 hover:scale-115"
-                  >
-                    {b.iconUrl && (
-                      <img src={b.iconUrl} alt={b.title} className="h-full w-full object-contain" />
-                    )}
-                  </a>
-                ))}
-              </div>
-              <div>
-                <a
-                  href="#certifications"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection('certifications');
-                  }}
-                  className="text-xs font-bold text-[#111111] transition-colors hover:text-[#ff6b35]"
-                >
-                  Verified Earned Security Badges →
-                </a>
-                <p className="font-mono text-[10px] tracking-wider uppercase text-[#111111]/50">
-                  Hack The Box · TryHackMe · Kingston Univ.
-                </p>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Right 50% — Staggered Asymmetric Editorial Gallery Cards (Inspired by Reference Hero!) */}
-          <div className="grid grid-cols-2 items-start gap-4 sm:gap-6 lg:col-span-6">
-            {HERO_EDITORIAL_CARDS.map((card, idx) => (
-              <motion.div
-                key={card.index}
-                initial={{ opacity: 0, y: idx === 0 ? 28 : -16 }}
-                animate={{ opacity: 1, y: idx === 0 ? 36 : 0 }}
-                transition={{ duration: 0.65, delay: 0.12 + idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                style={{ borderBottom: `3px solid ${card.borderColor}` }}
-                className="group relative aspect-[3/4] overflow-hidden bg-[#111111] shadow-[0_24px_48px_-16px_rgba(0,0,0,0.16)]"
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection('contact');
+                }}
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 font-display text-xs font-bold tracking-[0.12em] uppercase text-white transition-all hover:border-sky-400/50 hover:bg-white/[0.08] sm:py-3.5"
               >
-                <img
-                  src={card.image}
-                  alt={card.title}
-                  className="h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
-                />
-                <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/35"
-                  aria-hidden="true"
-                />
-
-                {/* Top Editorial Index Label */}
-                <div className="absolute top-4 left-4 flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] uppercase text-white/85">
-                  <span>{card.index}</span>
-                  <span className="h-px w-4 bg-white/50" />
-                  <span>{card.tag}</span>
-                </div>
-
-                {/* Bottom Card Title & Corner Coordinate */}
-                <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2">
-                  <p className="font-display text-sm font-bold tracking-wide text-white sm:text-base">
-                    {card.title}
-                  </p>
-                  <span className="font-mono text-[9.5px] tracking-widest text-white/60">
-                    {card.code}
-                  </span>
-                </div>
-              </motion.div>
-            ))}
+                <Mail className="h-4 w-4 text-sky-300" aria-hidden="true" />
+                Hire Me
+              </a>
+            </motion.div>
           </div>
+
+          {/* Right Column — 3D Holographic Cyber Portal + Neon Padlock */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6"
+          >
+            <SecurityConsoleVisual />
+          </motion.div>
         </div>
 
-        {/* Bottom Architectural Hero HUD Bar */}
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-[#111111]/10 pt-5 font-mono text-[10.5px] tracking-[0.26em] uppercase text-[#111111]/55">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-2.5 py-1 font-semibold tracking-[0.18em] text-emerald-700">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-              AVAILABLE FOR HIRING
-            </span>
-            <span className="hidden sm:inline">SCROLL TO EXPLORE →</span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1.5" aria-hidden="true">
-              {SPECTRUM_DOTS.map((c) => (
-                <span
-                  key={c}
-                  style={{ backgroundColor: c }}
-                  className="h-1.5 w-2.5 rounded-full"
-                />
-              ))}
-            </div>
-            <span className="ml-1 font-semibold text-[#111111]/75">
-              {PROFILE.location}
-            </span>
-          </div>
-
-          <span className="hidden md:inline">SRI LANKA · 2026</span>
-        </div>
+        {/* Infinite Smooth-Gliding Official Earned Badges Marquee Ribbon */}
+        <BadgeMarqueeRibbon />
       </div>
-
-      {/* Smooth-Gliding Official Earned Badges Ribbon */}
-      <BadgeMarqueeRibbon />
     </section>
   );
 }

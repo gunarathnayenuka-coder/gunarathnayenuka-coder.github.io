@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { PROFILE } from '../data/profile';
 
 interface CommandPaletteProps {
@@ -43,11 +43,14 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, onClose]);
 
-  const jumpTo = (id: string) => {
-    onClose();
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
+  const jumpTo = useCallback(
+    (id: string) => {
+      onClose();
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    },
+    [onClose]
+  );
 
   const actions: ActionItem[] = useMemo(
     () => [
@@ -55,7 +58,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         id: 'download-cv',
         label: 'Download Full CV (PDF)',
         subtitle: 'Get Yenuka Gunarathna’s latest curriculum vitae',
-        category: 'Quick Action',
+        category: 'Action',
         icon: Download,
         onSelect: () => {
           if (PROFILE.cvUrl) {
@@ -71,7 +74,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         id: 'copy-email',
         label: copied ? 'Email Copied!' : 'Copy Direct Email (gunarathnayenuka@gmail.com)',
         subtitle: 'Copy email to clipboard for instant outreach',
-        category: 'Quick Action',
+        category: 'Action',
         icon: Copy,
         onSelect: async () => {
           try {
@@ -176,7 +179,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         },
       },
     ],
-    [copied]
+    [copied, jumpTo, onClose]
   );
 
   const filtered = query.trim()
@@ -197,7 +200,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/40 backdrop-blur-sm"
+            className="fixed inset-0 bg-slate-950/75 backdrop-blur-md"
             aria-hidden="true"
           />
 
@@ -209,24 +212,23 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -10 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-[#111111]/12 bg-white shadow-[0_28px_70px_rgba(0,0,0,0.18)]"
+            className="surface-panel relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-sky-400/35 shadow-[0_28px_80px_-16px_rgba(2,8,23,0.95)]"
           >
-            <div className="spectrum-bar h-[3px] w-full" aria-hidden="true" />
-            <div className="flex items-center gap-3 border-b border-[#111111]/10 px-4 py-3.5">
-              <Search className="h-4 w-4 shrink-0 text-[#ff6b35]" aria-hidden="true" />
+            <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
+              <Search className="h-4 w-4 shrink-0 text-sky-300" aria-hidden="true" />
               <input
                 type="text"
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Jump to CV, earned badges, projects, skills, HTB, LinkedIn..."
-                className="w-full bg-transparent text-sm text-[#111111] placeholder:text-[#111111]/40 focus:outline-none"
+                className="w-full bg-transparent text-sm text-white placeholder:text-slate-400 focus:outline-none"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close command palette"
-                className="rounded-lg border border-[#111111]/10 bg-[#fafaf8] p-1 text-[#111111]/60 hover:text-[#111111]"
+                className="rounded-lg border border-white/10 bg-white/5 p-1 text-slate-300 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -234,7 +236,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
             <div className="max-h-[370px] overflow-y-auto p-2">
               {filtered.length === 0 ? (
-                <p className="py-8 text-center font-mono text-xs text-[#111111]/50">
+                <p className="py-8 text-center font-mono text-xs text-slate-400">
                   No matching commands for &quot;{query}&quot;
                 </p>
               ) : (
@@ -245,22 +247,22 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                       key={item.id}
                       type="button"
                       onClick={item.onSelect}
-                      className="group flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors hover:bg-[#fafaf8]"
+                      className="group flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors hover:bg-sky-400/12"
                     >
                       <div className="flex min-w-0 items-center gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#111111]/10 bg-[#fafaf8] text-[#111111] transition-colors group-hover:border-[#ff6b35]/40 group-hover:bg-[#ff6b35]/10 group-hover:text-[#ff6b35]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-sky-400/25 bg-sky-500/10 text-sky-300 transition-colors group-hover:border-sky-300 group-hover:text-white">
                           <Icon className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <div className="min-w-0">
-                          <p className="truncate text-xs font-bold text-[#111111] group-hover:text-[#ff6b35] sm:text-sm">
+                          <p className="truncate text-xs font-bold text-white group-hover:text-sky-200 sm:text-sm">
                             {item.label}
                           </p>
-                          <p className="truncate font-mono text-[10.5px] text-[#111111]/55">
+                          <p className="truncate font-mono text-[10.5px] text-slate-400">
                             {item.subtitle}
                           </p>
                         </div>
                       </div>
-                      <span className="hidden shrink-0 rounded-md border border-[#111111]/10 bg-[#fafaf8] px-2 py-0.5 font-mono text-[9.5px] uppercase text-[#111111]/60 sm:inline">
+                      <span className="hidden shrink-0 rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[9.5px] text-slate-300 sm:inline">
                         {item.category}
                       </span>
                     </button>

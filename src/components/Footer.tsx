@@ -1,5 +1,14 @@
-import { ArrowUp } from 'lucide-react';
-import { NAV_ITEMS, PROFILE } from '../data/profile';
+import { ArrowUp, Mail, MessageSquare, Shield } from 'lucide-react';
+import type { ComponentType, SVGProps } from 'react';
+import { NAV_ITEMS, PROFILE, type ContactChannel } from '../data/profile';
+import { GitHubIcon, LinkedInIcon } from './BrandIcons';
+
+const SOCIAL_ICONS: Record<ContactChannel['id'], ComponentType<SVGProps<SVGSVGElement>>> = {
+  email: Mail,
+  github: GitHubIcon,
+  linkedin: LinkedInIcon,
+  whatsapp: MessageSquare,
+};
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -8,136 +17,102 @@ export function Footer() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const configuredChannels = PROFILE.contacts.filter((c) => c.configured && c.href);
+
   return (
-    <footer className="relative overflow-hidden border-t border-[#111111]/10 bg-[#fafaf8] pt-16 pb-10">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
-          {/* Brand Summary */}
-          <div className="lg:col-span-4">
-            <p className="font-display text-lg font-black tracking-[0.18em] uppercase text-[#111111]">
-              YENUKA<span className="text-[#ff6b35]">.</span>DEV
-            </p>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#111111]/65">
-              {PROFILE.role} · {PROFILE.degreeBadge} (Kingston University).
-            </p>
-            <p className="mt-2 font-mono text-[11px] tracking-[0.2em] uppercase text-[#111111]/45">
-              {PROFILE.location} · SRI LANKA
+    <footer className="border-t border-slate-800/80 bg-[#050A14]">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
+        <div className="grid gap-10 md:grid-cols-12 md:items-start">
+          {/* Brand & Identity */}
+          <div className="md:col-span-5">
+            <div className="flex items-center gap-3">
+              <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 via-cyan-400 to-indigo-500 p-[1.5px]">
+                <span className="flex h-full w-full items-center justify-center rounded-[10px] bg-[#040714] font-mono text-xs font-extrabold text-white">
+                  {PROFILE.monogram}
+                </span>
+                <Shield
+                  className="pointer-events-none absolute -right-1 -bottom-1 h-3.5 w-3.5 fill-[#040714] text-emerald-400"
+                  aria-hidden="true"
+                />
+              </span>
+              <div>
+                <p className="font-display text-sm font-extrabold tracking-wide text-white">
+                  YENUKA<span className="font-light text-[#00E5FF]">.SEC</span>
+                </p>
+                <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-cyan-300/80">
+                  {PROFILE.name} · {PROFILE.location}
+                </p>
+              </div>
+            </div>
+
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300/85">
+              {PROFILE.role} · {PROFILE.degreeBadge}
             </p>
           </div>
 
-          {/* Column 1 — Orange Header */}
-          <div className="lg:col-span-3">
-            <p className="font-mono text-[11px] font-bold tracking-[0.3em] uppercase text-[#ff6b35]">
-              NAVIGATION
+          {/* Navigation */}
+          <div className="md:col-span-4">
+            <p className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-slate-400">
+              Navigation
             </p>
-            <ul className="mt-4 grid grid-cols-2 gap-y-2.5 text-sm text-[#111111]/70">
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
               {NAV_ITEMS.map((item) => (
                 <li key={item.id}>
-                  <a href={`#${item.id}`} className="transition-colors hover:text-[#111111]">
+                  <a
+                    href={`#${item.id}`}
+                    className="text-xs font-medium text-slate-300 transition-colors hover:text-cyan-300"
+                  >
                     {item.label}
                   </a>
                 </li>
               ))}
-              <li>
-                <a href="#certifications" className="transition-colors hover:text-[#111111]">
-                  Badges
-                </a>
-              </li>
             </ul>
           </div>
 
-          {/* Column 2 — Emerald Header */}
-          <div className="lg:col-span-3">
-            <p className="font-mono text-[11px] font-bold tracking-[0.3em] uppercase text-[#10b981]">
-              VERIFIED PLATFORMS
-            </p>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#111111]/70">
-              <li>
-                <a
-                  href="https://profile.hackthebox.com/profile/01a0cc21-2268-739f-9a96-1f65345930ca"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-[#111111]"
-                >
-                  Hack The Box (@Yenuka111)
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://tryhackme.com/p/gunarathnayenuka"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-[#111111]"
-                >
-                  TryHackMe (@gunarathnayenuka)
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://app.intigriti.com/profile/yenuka_2006"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-[#111111]"
-                >
-                  Intigriti (@yenuka_2006)
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/yenuka-gunarathna-a97998360/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-[#111111]"
-                >
-                  LinkedIn Profile
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 3 — Sky Blue Header */}
-          <div className="flex flex-col items-start justify-between gap-6 lg:col-span-2 lg:items-end">
-            <div className="lg:text-right">
-              <p className="font-mono text-[11px] font-bold tracking-[0.3em] uppercase text-[#0ea5e9]">
-                RESUME
+          {/* Social & Back to Top */}
+          <div className="flex flex-col items-start justify-between gap-6 md:col-span-3 md:items-end">
+            <div>
+              <p className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-slate-400 md:text-right">
+                Connect
               </p>
-              {PROFILE.cvUrl && (
-                <a
-                  href={PROFILE.cvUrl}
-                  download="Yenuka_Gunarathna_CV.pdf"
-                  className="mt-4 inline-block text-sm font-bold text-[#111111] underline decoration-[#ff6b35] underline-offset-4 hover:text-[#ff6b35]"
-                >
-                  Download CV (PDF)
-                </a>
-              )}
+              <div className="mt-3 flex items-center gap-2.5">
+                {configuredChannels.map((channel) => {
+                  const Icon = SOCIAL_ICONS[channel.id];
+                  const isExternal = channel.href && !channel.href.startsWith('mailto:');
+                  return (
+                    <a
+                      key={channel.id}
+                      href={channel.href ?? undefined}
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noreferrer' : undefined}
+                      aria-label={channel.label}
+                      className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-300 transition-all hover:border-cyan-400/50 hover:bg-cyan-500/15 hover:text-cyan-200"
+                    >
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  );
+                })}
+              </div>
             </div>
 
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-2 rounded-lg border border-[#111111]/15 bg-white px-3.5 py-2 font-mono text-[10.5px] font-bold tracking-[0.2em] uppercase text-[#111111] transition-colors hover:border-[#111111]"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 font-mono text-[11px] font-semibold tracking-wider uppercase text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-200"
             >
-              Top
+              Back to Top
               <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        {/* Giant Editorial Watermark Wordmark */}
-        <div
-          aria-hidden="true"
-          className="mt-12 overflow-hidden border-t border-[#111111]/10 pt-6 text-center"
-        >
-          <p className="font-display text-[3.8rem] leading-none font-black tracking-[-0.05em] uppercase text-[#111111]/[0.06] select-none sm:text-[6.8rem] lg:text-[9.5rem]">
-            YENUKA.DEV
-          </p>
-        </div>
-
-        <div className="mt-4 flex flex-col items-center justify-between gap-2 font-mono text-[11px] text-[#111111]/50 sm:flex-row">
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 font-mono text-[11px] text-slate-400 sm:flex-row sm:items-center">
           <p>
             © {CURRENT_YEAR} {PROFILE.name}. All rights reserved.
           </p>
-          <p>Securing digital systems. Engineering what&apos;s next.</p>
+          <p className="text-cyan-300/70">
+            Securing digital systems. Engineering what&apos;s next.
+          </p>
         </div>
       </div>
     </footer>

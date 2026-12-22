@@ -4,7 +4,7 @@ import { About } from './components/About';
 import { Certifications } from './components/Certifications';
 import { CommandPalette } from './components/CommandPalette';
 import { Contact } from './components/Contact';
-import { CustomCursor } from './components/CustomCursor';
+import { CyberCanvasBackground } from './components/CyberCanvasBackground';
 import { Experience } from './components/Experience';
 import { Expertise } from './components/Expertise';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
@@ -31,22 +31,24 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#fafaf8] text-[#111111]">
-        <CustomCursor />
+      <div className="relative min-h-screen text-slate-100">
+        <CyberCanvasBackground />
         <Navbar onOpenCommand={() => setCommandOpen(true)} />
         <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
-        <main id="main-content">
+        <main id="main-content" className="relative z-10">
           <Hero />
           <About />
-          <Projects />
           <Expertise />
           <Skills />
+          <Projects />
           <Experience />
           <SecurityApproach />
           <Certifications />
           <Contact />
         </main>
-        <Footer />
+        <div className="relative z-10">
+          <Footer />
+        </div>
         <FloatingWhatsApp />
       </div>
     </MotionConfig>

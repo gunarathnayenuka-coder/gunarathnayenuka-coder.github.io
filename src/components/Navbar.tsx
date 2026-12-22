@@ -1,7 +1,8 @@
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { Download, Menu, Search, X } from 'lucide-react';
+import { Download, Menu, Search, Shield, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { NAV_ITEMS, PROFILE } from '../data/profile';
+import { GitHubIcon, LinkedInIcon } from './BrandIcons';
 
 interface NavbarProps {
   onOpenCommand: () => void;
@@ -21,7 +22,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 16);
+      setScrolled(window.scrollY > 18);
 
       const scrollPosition = window.scrollY + 140;
       let current = 'home';
@@ -68,127 +69,64 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
     }
   };
 
-  const leftItems = [
-    { id: 'expertise', label: 'Expertise' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'certifications', label: 'Badges' },
-  ];
-
-  const rightItems = [
-    { id: 'about', label: 'About' },
-    { id: 'experience', label: 'Experience' },
-  ];
-
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-[#111111]/[0.07] bg-white/75 shadow-[0_8px_30px_rgba(0,0,0,0.05)] backdrop-blur-xl backdrop-saturate-150'
-          : 'border-b border-[#111111]/[0.06] bg-white'
+          ? 'border-b border-white/10 bg-[#060B17]/88 backdrop-blur-2xl shadow-[0_14px_38px_-16px_rgba(2,6,23,0.9)]'
+          : 'border-b border-white/[0.06] bg-[#060B17]/60 backdrop-blur-md'
       }`}
     >
-      {/* Top 3px 5-Hue Spectrum Scroll Progress Bar */}
+      {/* Top Scroll Progress Laser Line */}
       <motion.div
         style={{ scaleX, originX: 0 }}
-        className="spectrum-bar pointer-events-none absolute inset-x-0 top-0 h-[3px]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-teal-400 via-sky-400 to-indigo-500"
         aria-hidden="true"
       />
 
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:bg-[#111111] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-sky-400 focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-slate-950"
       >
         Skip to main content
       </a>
 
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto grid h-[5rem] max-w-7xl grid-cols-2 items-center px-5 sm:px-8 lg:grid-cols-3 lg:px-12"
+        className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
       >
-        {/* Zone 1 (Left Desktop Links) */}
-        <div className="hidden items-center gap-7 lg:flex">
-          {leftItems.map((item) => {
-            const active = activeSection === item.id;
-            return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(item.id);
-                }}
-                className={`relative py-1 text-[11px] font-semibold tracking-[0.22em] uppercase transition-colors ${
-                  active ? 'text-[#ff6b35]' : 'text-[#111111]/75 hover:text-[#111111]'
-                }`}
-              >
-                {item.label}
-                {active && (
-                  <span className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#ff6b35]" />
-                )}
-              </a>
-            );
-          })}
-        </div>
-
-        {/* Zone 2 (Center Colorful Multi-Ribbon YG Emblem) */}
-        <div className="flex items-center lg:justify-center">
-          <a
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('home');
-            }}
-            className="group inline-flex items-center gap-3"
-          >
-            {/* Colorful 5-Spectrum Geometric Shield Emblem */}
-            <svg
-              width="36"
-              height="36"
-              viewBox="0 0 40 40"
-              fill="none"
-              aria-hidden="true"
-              className="transition-transform duration-300 group-hover:scale-105"
-            >
-              <defs>
-                <linearGradient id="ygSpec" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#ff6b35" />
-                  <stop offset="28%" stopColor="#e63946" />
-                  <stop offset="56%" stopColor="#f59e0b" />
-                  <stop offset="80%" stopColor="#10b981" />
-                  <stop offset="100%" stopColor="#0ea5e9" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M20 3L35 9.5V20.5C35 29.6 28.6 35.8 20 38C11.4 35.8 5 29.6 5 20.5V9.5L20 3Z"
-                fill="url(#ygSpec)"
-              />
-              <path
-                d="M20 6.2L31.8 11.4V20.4C31.8 27.6 26.8 32.6 20 34.5C13.2 32.6 8.2 27.6 8.2 20.4V11.4L20 6.2Z"
-                fill="#ffffff"
-              />
-              <text
-                x="20"
-                y="24"
-                textAnchor="middle"
-                fill="#111111"
-                fontSize="12"
-                fontWeight="900"
-                fontFamily="Inter, system-ui, sans-serif"
-                letterSpacing="-0.5"
-              >
-                YG
-              </text>
-            </svg>
-            <span className="text-xs font-extrabold tracking-[0.22em] uppercase text-[#111111] sm:inline">
-              YENUKA<span className="text-[#ff6b35]">.</span>DEV
+        {/* Left Brand Identity */}
+        <a
+          href="#home"
+          onClick={(e) => {
+            e.preventDefault();
+            handleNavClick('home');
+          }}
+          className="group flex shrink-0 items-center gap-3 focus-visible:rounded-lg"
+        >
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 via-sky-400 to-indigo-500 p-[1.5px] shadow-[0_0_22px_-4px_rgba(56,189,248,0.55)]">
+            <span className="flex h-full w-full items-center justify-center rounded-[10px] bg-[#070E1E] font-display text-sm font-extrabold tracking-wider text-sky-200">
+              {PROFILE.monogram}
             </span>
-          </a>
-        </div>
+            <Shield
+              className="pointer-events-none absolute -right-1 -bottom-1 h-3.5 w-3.5 fill-[#070E1E] text-teal-400"
+              aria-hidden="true"
+            />
+          </span>
+          <div className="flex flex-col">
+            <span className="font-display text-base font-bold tracking-wide text-white transition-colors group-hover:text-sky-300">
+              YENUKA<span className="font-light text-sky-300">.SEC</span>
+            </span>
+            <span className="hidden font-mono text-[9.5px] tracking-[0.16em] text-slate-400 xl:block">
+              CYBER SECURITY ENGINEER
+            </span>
+          </div>
+        </a>
 
-        {/* Zone 3 (Right Desktop Links + Quick Search + CV + Sharp Orange CONTACT CTA) */}
-        <div className="hidden items-center justify-end gap-5 lg:flex">
-          {rightItems.map((item) => {
-            const active = activeSection === item.id;
+        {/* Center Floating Pill Navigation Links */}
+        <div className="hidden items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.03] p-1 backdrop-blur-md lg:flex">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
             return (
               <a
                 key={item.id}
@@ -197,36 +135,46 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick(item.id);
                 }}
-                className={`relative py-1 text-[11px] font-semibold tracking-[0.22em] uppercase transition-colors ${
-                  active ? 'text-[#ff6b35]' : 'text-[#111111]/75 hover:text-[#111111]'
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative rounded-full px-3.5 py-1.5 font-display text-xs font-semibold tracking-wide transition-colors ${
+                  isActive ? 'text-slate-950' : 'text-slate-300 hover:text-white'
                 }`}
               >
-                {item.label}
-                {active && (
-                  <span className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#ff6b35]" />
+                {isActive && (
+                  <motion.span
+                    layoutId="activeDarkNavPill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-teal-300 via-sky-300 to-indigo-300"
+                  />
                 )}
+                {item.label}
               </a>
             );
           })}
+        </div>
 
+        {/* Right Quick Search + CV + Hire Me + Socials */}
+        <div className="hidden items-center gap-2 lg:flex">
           <button
             type="button"
             onClick={onOpenCommand}
-            aria-label="Quick search and jump (Ctrl+K)"
-            title="Quick search (Ctrl+K)"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#111111]/12 bg-[#fafaf8] text-[#111111]/70 transition-colors hover:border-[#111111]/30 hover:text-[#111111]"
+            aria-label="Open quick search and command palette"
+            className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs text-slate-300 transition-all hover:border-sky-400/45 hover:bg-sky-400/10 hover:text-white"
           >
-            <Search className="h-3.5 w-3.5" />
+            <Search className="h-3.5 w-3.5 text-sky-300" aria-hidden="true" />
+            <span className="hidden xl:inline">Search</span>
+            <kbd className="rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-sky-200">
+              Ctrl K
+            </kbd>
           </button>
 
           {PROFILE.cvUrl && (
             <a
               href={PROFILE.cvUrl}
               download="Yenuka_Gunarathna_CV.pdf"
-              title="Download CV (PDF)"
-              className="inline-flex items-center gap-1.5 border border-[#111111]/15 px-3 py-2 text-[10px] font-bold tracking-[0.25em] uppercase text-[#111111] transition-colors hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-display text-xs font-bold tracking-wider uppercase text-sky-200 transition-all hover:border-sky-400/50 hover:bg-sky-400/12 hover:text-white"
             >
-              <Download className="h-3 w-3" aria-hidden="true" />
+              <Download className="h-3.5 w-3.5 text-sky-300" aria-hidden="true" />
               CV
             </a>
           )}
@@ -237,19 +185,40 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
               e.preventDefault();
               handleNavClick('contact');
             }}
-            className="bg-[#ff6b35] px-5 py-2.5 text-[10px] font-bold tracking-[0.32em] uppercase text-white transition-opacity hover:opacity-85"
+            className="btn-aurora inline-flex items-center rounded-full px-4.5 py-1.5 font-display text-xs font-extrabold tracking-widest uppercase text-slate-950"
           >
-            Contact
+            Hire Me
           </a>
+
+          <div className="ml-0.5 flex items-center gap-1.5">
+            <a
+              href="https://www.linkedin.com/in/yenuka-gunarathna-a97998360/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn Profile"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-sky-400/30 bg-sky-400/12 text-sky-200 transition-all hover:border-sky-300 hover:bg-sky-400/25 hover:text-white"
+            >
+              <LinkedInIcon className="h-4 w-4" />
+            </a>
+            <a
+              href="https://github.com/gunarathnayenuka-coder"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub Profile"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-sky-400/30 bg-sky-400/12 text-sky-200 transition-all hover:border-sky-300 hover:bg-sky-400/25 hover:text-white"
+            >
+              <GitHubIcon className="h-4 w-4" />
+            </a>
+          </div>
         </div>
 
-        {/* Mobile Actions */}
-        <div className="flex items-center justify-end gap-2 lg:hidden">
+        {/* Mobile Buttons */}
+        <div className="flex items-center gap-2 lg:hidden">
           <button
             type="button"
             onClick={onOpenCommand}
             aria-label="Open quick search"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#111111]/12 bg-[#fafaf8] text-[#111111]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-sky-200"
           >
             <Search className="h-4 w-4" />
           </button>
@@ -259,7 +228,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#111111]/12 bg-[#fafaf8] text-[#111111]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-sky-200"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -276,19 +245,19 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 top-[5rem] z-40 bg-black/35 backdrop-blur-xs lg:hidden"
+              className="fixed inset-0 top-[4.5rem] z-40 bg-black/75 backdrop-blur-sm lg:hidden"
               aria-hidden="true"
             />
             <motion.div
               id="mobile-navigation-drawer"
-              initial={{ opacity: 0, y: -10 }}
+              initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-x-0 top-[5rem] z-50 border-b border-[#111111]/10 bg-white px-5 pt-4 pb-6 shadow-xl lg:hidden"
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-x-0 top-[4.5rem] z-50 border-b border-white/10 bg-[#080F20]/98 px-4 pt-4 pb-6 shadow-2xl backdrop-blur-xl lg:hidden"
             >
-              <div className="flex flex-col divide-y divide-[#111111]/8">
-                {[...NAV_ITEMS, { id: 'certifications', label: 'Badges' }].map((item, idx) => {
+              <div className="flex flex-col space-y-1.5">
+                {NAV_ITEMS.map((item, idx) => {
                   const isActive = activeSection === item.id;
                   return (
                     <a
@@ -298,26 +267,28 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                         e.preventDefault();
                         handleNavClick(item.id);
                       }}
-                      className={`flex items-center justify-between py-3.5 text-xs font-bold tracking-[0.25em] uppercase ${
-                        isActive ? 'text-[#ff6b35]' : 'text-[#111111]'
+                      className={`flex items-center justify-between rounded-xl border px-4 py-3 font-display text-xs font-bold tracking-[0.14em] uppercase transition-colors ${
+                        isActive
+                          ? 'border-sky-400/45 bg-sky-400/15 text-sky-200'
+                          : 'border-transparent text-slate-200 hover:border-white/10 hover:bg-white/5'
                       }`}
                     >
                       <span>{item.label}</span>
-                      <span className="font-mono text-[10px] text-[#111111]/40">0{idx + 1}</span>
+                      <span className="font-mono text-[10px] text-slate-400">0{idx + 1}</span>
                     </a>
                   );
                 })}
               </div>
 
-              <div className="mt-5 grid grid-cols-2 gap-3">
+              <div className="mt-4 flex flex-col gap-2.5 border-t border-white/10 pt-4">
                 {PROFILE.cvUrl && (
                   <a
                     href={PROFILE.cvUrl}
                     download="Yenuka_Gunarathna_CV.pdf"
-                    className="flex items-center justify-center gap-2 border border-[#111111]/20 py-3 text-[11px] font-bold tracking-[0.22em] uppercase text-[#111111]"
+                    className="flex w-full items-center justify-center gap-2 rounded-full border border-sky-400/40 bg-sky-400/12 px-4 py-3 font-display text-xs font-bold tracking-wider uppercase text-sky-200"
                   >
-                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                    Download CV
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                    Download CV (PDF)
                   </a>
                 )}
                 <a
@@ -326,9 +297,9 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                     e.preventDefault();
                     handleNavClick('contact');
                   }}
-                  className="flex items-center justify-center bg-[#ff6b35] py-3 text-[11px] font-bold tracking-[0.25em] uppercase text-white"
+                  className="btn-aurora flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 font-display text-xs font-extrabold tracking-widest uppercase text-slate-950"
                 >
-                  Hire Me
+                  Hire / Let&apos;s Connect
                 </a>
               </div>
             </motion.div>

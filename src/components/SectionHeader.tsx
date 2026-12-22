@@ -4,55 +4,31 @@ interface SectionHeaderProps {
   index: string;
   eyebrow: string;
   title: string;
-  highlightWord?: string;
   description?: string;
-  dark?: boolean;
 }
 
-export function SectionHeader({
-  index,
-  eyebrow,
-  title,
-  highlightWord,
-  description,
-  dark = false,
-}: SectionHeaderProps) {
+export function SectionHeader({ index, eyebrow, title, description }: SectionHeaderProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-      className="mb-12 max-w-4xl md:mb-16"
+      className="mb-10 max-w-3xl md:mb-14"
     >
-      <div
-        className={`mb-5 flex items-center gap-3.5 font-mono text-[11px] font-medium tracking-[0.35em] uppercase ${
-          dark ? 'text-white/50' : 'text-[#111111]/45'
-        }`}
-      >
-        <span>{index}</span>
-        <span
-          className={`h-px w-8 ${dark ? 'bg-white/25' : 'bg-[#111111]/25'}`}
-          aria-hidden="true"
-        />
+      <div className="mb-3.5 inline-flex items-center gap-2.5 rounded-full border border-sky-400/25 bg-slate-900/80 px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-sky-200">
+        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-teal-400 to-sky-400 text-[10px] font-extrabold text-slate-950">
+          {index}
+        </span>
         <span>{eyebrow}</span>
       </div>
 
-      <h2
-        className={`font-display text-4xl font-black tracking-[-0.045em] uppercase sm:text-6xl lg:text-[4.5rem] lg:leading-[0.94] ${
-          dark ? 'text-white' : 'text-[#111111]'
-        }`}
-      >
-        {title}{' '}
-        {highlightWord && <span className="text-[#ff6b35]">{highlightWord}</span>}
+      <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.7rem] lg:leading-[1.12]">
+        {title}
       </h2>
 
       {description && (
-        <p
-          className={`mt-5 max-w-2xl text-base leading-relaxed sm:text-[17px] ${
-            dark ? 'text-white/65' : 'text-[#111111]/65'
-          }`}
-        >
+        <p className="mt-3.5 text-base leading-relaxed text-sky-100/75 sm:text-lg">
           {description}
         </p>
       )}
