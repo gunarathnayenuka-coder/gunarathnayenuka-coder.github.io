@@ -1,110 +1,105 @@
 import { motion } from 'framer-motion';
 import { PROFILE } from '../data/profile';
-import { SectionHeader } from './SectionHeader';
 
-const PILLAR_STYLES = [
-  {
-    badge: 'from-emerald-400 to-teal-500 text-slate-950',
-    border: 'hover:border-emerald-400/45',
-    glow: 'from-emerald-500/12 via-transparent to-transparent',
-  },
-  {
-    badge: 'from-cyan-400 to-blue-500 text-slate-950',
-    border: 'hover:border-cyan-400/45',
-    glow: 'from-cyan-500/12 via-transparent to-transparent',
-  },
-  {
-    badge: 'from-violet-400 to-indigo-500 text-white',
-    border: 'hover:border-violet-400/45',
-    glow: 'from-violet-500/14 via-transparent to-transparent',
-  },
-  {
-    badge: 'from-amber-400 to-rose-500 text-slate-950',
-    border: 'hover:border-amber-400/45',
-    glow: 'from-amber-500/12 via-transparent to-transparent',
-  },
+const PILLAR_ACCENTS = [
+  { color: '#ff6b35', head: 'OWASP', sub: 'WEB & API SECURITY' },
+  { color: '#10b981', head: 'BSc (Hons)', sub: 'CYBER SECURITY & FORENSICS' },
+  { color: '#e63946', head: 'INTIGRITI', sub: 'AUTHORIZED BUG BOUNTY' },
+  { color: '#f59e0b', head: 'DEVSECOPS', sub: 'LINUX, DOCKER & CI/CD' },
+];
+
+const SPECIALTY_CHIPS = [
+  { label: 'Web & API Security', bg: 'rgba(255, 107, 53, 0.08)', border: '#ff6b35', text: '#c2410c' },
+  { label: 'Vulnerability Assessment', bg: 'rgba(230, 57, 70, 0.08)', border: '#e63946', text: '#be123c' },
+  { label: 'Bug Bounty & VDP', bg: 'rgba(245, 158, 11, 0.10)', border: '#f59e0b', text: '#b45309' },
+  { label: 'Full-Stack Engineering', bg: 'rgba(16, 185, 129, 0.09)', border: '#10b981', text: '#047857' },
+  { label: 'Linux Hardening', bg: 'rgba(14, 165, 233, 0.09)', border: '#0ea5e9', text: '#0369a1' },
+  { label: 'Cloudflare & DNS', bg: 'rgba(255, 107, 53, 0.08)', border: '#ff6b35', text: '#c2410c' },
+  { label: 'GitHub Actions CI/CD', bg: 'rgba(16, 185, 129, 0.09)', border: '#10b981', text: '#047857' },
+  { label: 'Digital Forensics', bg: 'rgba(230, 57, 70, 0.08)', border: '#e63946', text: '#be123c' },
 ];
 
 export function About() {
   return (
-    <section id="about" className="relative py-18 sm:py-22 lg:py-24">
-      <div className="section-hairline mx-auto mb-16 max-w-7xl" aria-hidden="true" />
+    <section id="about" className="bg-warm-glow relative bg-[#fafaf8] py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <p className="mb-5 font-mono text-[11px] tracking-[0.38em] uppercase text-[#111111]/45">
+          01 ——— PROFESSIONAL OVERVIEW · {PROFILE.location}
+        </p>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Left Editorial Column */}
-          <div className="lg:col-span-5">
-            <SectionHeader
-              index="01"
-              eyebrow="Professional Introduction"
-              title={PROFILE.aboutHeading}
-            />
+        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Left Monumental Editorial Statement */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-6"
+          >
+            <h2 className="font-display text-5xl leading-[0.92] font-black tracking-[-0.05em] uppercase text-[#111111] sm:text-6xl xl:text-[5.2rem]">
+              <span className="block">BEYOND</span>
+              <span className="block">CODE.</span>
+              <span className="block text-[#ff6b35]">SECURITY.</span>
+            </h2>
 
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.48 }}
-              className="space-y-4 text-sm leading-relaxed text-slate-300 sm:text-base"
-            >
-              <p className="text-base font-medium leading-relaxed text-white sm:text-lg">
-                {PROFILE.aboutLead}
-              </p>
-              <p className="text-slate-300/85">{PROFILE.aboutSecondary}</p>
-            </motion.div>
+            <p className="mt-7 max-w-xl text-base leading-relaxed text-[#111111]/75 sm:text-[17px]">
+              {PROFILE.aboutLead}
+            </p>
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#111111]/60">
+              {PROFILE.aboutSecondary}
+            </p>
+          </motion.div>
 
-            {/* Colorful Engineering Ethos Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.48, delay: 0.08 }}
-              className="mt-7 rounded-xl border border-cyan-400/30 bg-gradient-to-br from-emerald-500/12 via-cyan-500/10 to-indigo-500/14 p-5"
-            >
-              <p className="font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-cyan-300">
-                Engineering Standard
-              </p>
-              <p className="mt-2 font-mono text-xs leading-relaxed text-slate-100 sm:text-sm">
-                Authorized testing only. Reproducible evidence over assumptions. Fix root causes,
-                not surface symptoms.
-              </p>
-            </motion.div>
-          </div>
-
-          {/* Right Colorful 2x2 Bento Pillars */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+          {/* Right 2x2 Color-Rule Editorial Pillars (Exact Friendly Agency Layout!) */}
+          <div className="grid gap-8 sm:grid-cols-2 lg:col-span-6 lg:pt-4">
             {PROFILE.aboutPillars.map((pillar, idx) => {
-              const style = PILLAR_STYLES[idx % PILLAR_STYLES.length];
+              const accent = PILLAR_ACCENTS[idx % PILLAR_ACCENTS.length];
               return (
                 <motion.article
                   key={pillar.index}
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.1 }}
-                  transition={{ duration: 0.45, delay: idx * 0.06 }}
-                  className={`surface-panel surface-panel-hover relative overflow-hidden rounded-2xl p-6 ${style.border}`}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: idx * 0.07 }}
+                  style={{ borderTop: `2px solid ${accent.color}` }}
+                  className="pt-5"
                 >
-                  <div
-                    className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${style.glow}`}
-                    aria-hidden="true"
-                  />
-                  <div className="relative">
-                    <span
-                      className={`inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br ${style.badge} font-mono text-xs font-extrabold`}
-                    >
-                      {pillar.index}
-                    </span>
-                    <h3 className="mt-4 font-display text-lg font-bold text-white">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-300/85">
-                      {pillar.description}
-                    </p>
-                  </div>
+                  <p
+                    style={{ color: accent.color }}
+                    className="font-display text-3xl font-black tracking-tight sm:text-4xl"
+                  >
+                    {accent.head}
+                  </p>
+                  <p className="mt-1.5 font-mono text-[10.5px] font-semibold tracking-[0.22em] uppercase text-[#111111]/55">
+                    {accent.sub}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#111111]/70">
+                    {pillar.description}
+                  </p>
                 </motion.article>
               );
             })}
           </div>
+        </div>
+
+        {/* Full-Width 5-Hue Spectrum Hairline Rule */}
+        <div className="spectrum-bar my-14 h-[1.5px] w-full" aria-hidden="true" />
+
+        {/* Friendly Tinted Specialty Chips */}
+        <div className="flex flex-wrap gap-3">
+          {SPECIALTY_CHIPS.map((chip) => (
+            <span
+              key={chip.label}
+              style={{
+                backgroundColor: chip.bg,
+                borderColor: `${chip.border}55`,
+                color: chip.text,
+              }}
+              className="border px-4 py-2 font-mono text-[10.5px] font-semibold tracking-[0.2em] uppercase"
+            >
+              {chip.label}
+            </span>
+          ))}
         </div>
       </div>
     </section>

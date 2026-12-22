@@ -1,7 +1,10 @@
 import { motion } from 'framer-motion';
-import { CheckCircle2, ExternalLink, Radar, ServerCog, ShieldAlert, Wrench } from 'lucide-react';
+import { ArrowUpRight, Check, Radar, ServerCog, ShieldAlert, Wrench } from 'lucide-react';
 import { CYBERSECURITY_EXPERTISE } from '../data/skills';
 import { SectionHeader } from './SectionHeader';
+
+const DOMAIN_ACCENTS = ['#ff6b35', '#e63946', '#10b981', '#0ea5e9'];
+const DOMAIN_ICONS = [ShieldAlert, Radar, ServerCog, Wrench];
 
 const RESEARCH_PLATFORMS = [
   {
@@ -10,8 +13,7 @@ const RESEARCH_PLATFORMS = [
     description:
       'Active HTB Labs challenges (Forensics, Hardware, Reversing, Crypto, Mobile, AI/ML), DFIR Sherlocks, and verified HTB Academy badges.',
     href: 'https://profile.hackthebox.com/profile/01a0cc21-2268-739f-9a96-1f65345930ca',
-    accent: 'border-lime-400/35 from-lime-400/14 via-emerald-500/8 to-transparent',
-    tagColor: 'text-lime-300',
+    color: '#10b981',
   },
   {
     name: 'TryHackMe',
@@ -19,17 +21,15 @@ const RESEARCH_PLATFORMS = [
     description:
       'Verified hands-on offensive, defensive, SOC simulator, Snort IDS, OSINT, log analysis, IaC security, and security engineering labs.',
     href: 'https://tryhackme.com/p/gunarathnayenuka',
-    accent: 'border-rose-400/35 from-rose-500/15 via-orange-500/8 to-transparent',
-    tagColor: 'text-rose-300',
+    color: '#e63946',
   },
   {
     name: 'Intigriti',
-    badge: 'Freelance Researcher · @yenuka_2006',
+    badge: 'Researcher · @yenuka_2006',
     description:
       'Authorized web, API, source-code, and network vulnerability research with reproducible PoCs and responsible disclosure.',
     href: 'https://app.intigriti.com/profile/yenuka_2006',
-    accent: 'border-emerald-400/35 from-emerald-500/15 via-teal-500/8 to-transparent',
-    tagColor: 'text-emerald-300',
+    color: '#ff6b35',
   },
   {
     name: 'PortSwigger Labs',
@@ -37,8 +37,7 @@ const RESEARCH_PLATFORMS = [
     description:
       'Deep-dive exploitation & remediation practice across OWASP risks, access control, SSRF, XSS, SQLi, and auth.',
     href: 'https://portswigger.net/web-security',
-    accent: 'border-orange-400/35 from-orange-500/15 via-amber-500/8 to-transparent',
-    tagColor: 'text-orange-300',
+    color: '#f59e0b',
   },
   {
     name: 'Cisco Networking',
@@ -46,180 +45,95 @@ const RESEARCH_PLATFORMS = [
     description:
       'Foundational TCP/IP routing, DNS architecture, packet inspection, and network defense fundamentals.',
     href: 'https://www.cisco.com',
-    accent: 'border-sky-400/35 from-sky-500/15 via-blue-500/8 to-transparent',
-    tagColor: 'text-sky-300',
+    color: '#0ea5e9',
   },
 ] as const;
 
-const DOMAIN_THEMES: Record<
-  string,
-  {
-    icon: typeof ShieldAlert;
-    topBar: string;
-    iconBox: string;
-    check: string;
-    codeColor: string;
-  }
-> = {
-  appsec: {
-    icon: ShieldAlert,
-    topBar: 'from-emerald-400 via-teal-400 to-cyan-400',
-    iconBox: 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300',
-    check: 'text-emerald-400',
-    codeColor: 'text-emerald-300',
-  },
-  assessment: {
-    icon: Radar,
-    topBar: 'from-cyan-400 via-sky-400 to-blue-500',
-    iconBox: 'border-cyan-400/40 bg-cyan-500/15 text-cyan-300',
-    check: 'text-cyan-400',
-    codeColor: 'text-cyan-300',
-  },
-  infrastructure: {
-    icon: ServerCog,
-    topBar: 'from-violet-400 via-indigo-400 to-purple-500',
-    iconBox: 'border-violet-400/40 bg-violet-500/15 text-violet-300',
-    check: 'text-violet-400',
-    codeColor: 'text-violet-300',
-  },
-  tools: {
-    icon: Wrench,
-    topBar: 'from-amber-400 via-orange-400 to-rose-400',
-    iconBox: 'border-amber-400/40 bg-amber-500/15 text-amber-300',
-    check: 'text-amber-400',
-    codeColor: 'text-amber-300',
-  },
-};
-
-const TOOL_ROLES: Record<string, string> = {
-  'Burp Suite': 'Web & API Proxy Testing',
-  'OWASP ZAP': 'Active & Passive Web Audit',
-  Nmap: 'Network & Service Discovery',
-  Nikto: 'Web Server Config Analysis',
-  Wazuh: 'Host & Security Monitoring',
-};
-
 export function Expertise() {
   return (
-    <section id="expertise" className="relative py-18 sm:py-22 lg:py-24">
-      <div className="section-hairline mx-auto mb-16 max-w-7xl" aria-hidden="true" />
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="expertise" className="relative bg-white py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <SectionHeader
-          index="02"
-          eyebrow="Cybersecurity Expertise"
-          title="Practical Security Across Applications, Assessments & Infrastructure."
-          description="Focused on identifying real attack paths, validating risk under authorized scope, and engineering durable technical defenses across web apps, APIs, and Linux infrastructure."
+          index="03"
+          eyebrow="Cybersecurity Specialization"
+          title="DEFENSE-IN-DEPTH"
+          highlightWord="EXPERTISE."
+          description="Practical security engineering across web applications, APIs, authorized vulnerability assessments, and hardened Linux infrastructure."
         />
 
-        <div className="grid gap-6 md:grid-cols-2">
+        {/* Swiss Architectural 2x2 Grid */}
+        <div className="grid border-t border-l border-[#111111]/10 md:grid-cols-2">
           {CYBERSECURITY_EXPERTISE.map((domain, idx) => {
-            const theme = DOMAIN_THEMES[domain.id] ?? DOMAIN_THEMES.appsec;
-            const Icon = theme.icon;
-            const isTools = domain.id === 'tools';
+            const accent = DOMAIN_ACCENTS[idx % DOMAIN_ACCENTS.length];
+            const Icon = DOMAIN_ICONS[idx % DOMAIN_ICONS.length];
 
             return (
               <motion.article
                 key={domain.id}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.48, delay: idx * 0.06 }}
-                className="surface-panel surface-panel-hover group relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 sm:p-8"
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                className="group relative flex flex-col justify-between border-r border-b border-[#111111]/10 bg-white p-7 transition-colors hover:bg-[#fafaf8] sm:p-10"
               >
-                {/* Luminous Top Gradient Accent */}
                 <div
-                  className={`pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${theme.topBar}`}
+                  style={{ backgroundColor: accent }}
+                  className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
                   aria-hidden="true"
                 />
 
                 <div>
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center justify-between">
                     <div
-                      className={`flex h-12 w-12 items-center justify-center rounded-xl border ${theme.iconBox}`}
+                      style={{ backgroundColor: `${accent}14`, color: accent }}
+                      className="flex h-11 w-11 items-center justify-center rounded-lg"
                     >
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <span className={`font-mono text-xs font-bold tracking-[0.16em] ${theme.codeColor}`}>
-                      {domain.code}
+                    <span className="font-mono text-[11px] tracking-[0.25em] text-[#111111]/40">
+                      0{idx + 1} // {domain.code}
                     </span>
                   </div>
 
-                  <h3 className="mt-5 font-display text-2xl font-bold text-white">
+                  <h3 className="mt-6 font-display text-2xl font-extrabold tracking-tight text-[#111111]">
                     {domain.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300/85">
+                  <p className="mt-2 text-sm leading-relaxed text-[#111111]/65">
                     {domain.subtitle}
                   </p>
 
-                  {isTools ? (
-                    <div className="mt-6 grid gap-2.5 border-t border-white/10 pt-5 sm:grid-cols-2">
-                      {domain.items.map((tool) => (
-                        <div
-                          key={tool}
-                          className="rounded-xl border border-amber-400/20 bg-white/[0.03] px-3.5 py-2.5 transition-colors hover:border-amber-400/50 hover:bg-amber-500/10"
-                        >
-                          <div className="flex items-center gap-2 font-mono text-xs font-bold text-white">
-                            <span className="h-2 w-2 rounded-full bg-amber-400" aria-hidden="true" />
-                            <span>{tool}</span>
-                          </div>
-                          <p className="mt-1 font-mono text-[10.5px] text-slate-300/80">
-                            {TOOL_ROLES[tool] ?? 'Authorized Security Tooling'}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5">
-                      {domain.items.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-center gap-3 text-sm text-slate-200"
-                        >
-                          <CheckCircle2
-                            className={`h-4 w-4 shrink-0 ${theme.check}`}
-                            aria-hidden="true"
-                          />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-
-                <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 font-mono text-[10px] tracking-[0.16em] uppercase text-slate-400">
-                  <span>{isTools ? 'Operational Toolkit' : 'Core Practice Area'}</span>
-                  <span className={`font-semibold ${theme.codeColor}`}>
-                    {domain.items.length} Capabilities
-                  </span>
+                  <ul className="mt-6 space-y-2.5 border-t border-[#111111]/8 pt-5">
+                    {domain.items.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-center gap-2.5 text-sm font-medium text-[#111111]/80"
+                      >
+                        <Check
+                          style={{ color: accent }}
+                          className="h-4 w-4 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </motion.article>
             );
           })}
         </div>
 
-        {/* Vibrant Verified Research & Cyber Ranges Showcase */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.5 }}
-          className="surface-panel mt-8 rounded-2xl p-6 sm:p-8"
-        >
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-            <div>
-              <p className="font-mono text-[11px] font-bold tracking-[0.18em] uppercase text-cyan-300">
-                SEC-05 // Active Research &amp; Verified Cyber Ranges
-              </p>
-              <h3 className="mt-1 font-display text-xl font-bold text-white sm:text-2xl">
-                Hack The Box, TryHackMe, Intigriti &amp; Applied Security Platforms
-              </h3>
-            </div>
+        {/* Active Cyber Ranges & Bug Bounty Platforms Strip */}
+        <div className="mt-16">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <p className="font-mono text-[11px] font-semibold tracking-[0.32em] uppercase text-[#111111]/55">
+              ACTIVE RESEARCH &amp; CYBER RANGE PLATFORMS
+            </p>
             <a
               href="#certifications"
-              className="rounded-full border border-[#00E5FF]/40 bg-[#00E5FF]/12 px-3.5 py-1 font-mono text-[10.5px] font-semibold tracking-wider uppercase text-[#7DF9FF] transition-colors hover:bg-[#00E5FF]/20"
+              className="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-[#ff6b35] hover:underline"
             >
-              View Earned Badge Icons ↓
+              Inspect Official Badge Icons ↓
             </a>
           </div>
 
@@ -230,29 +144,30 @@ export function Expertise() {
                 href={platform.href}
                 target="_blank"
                 rel="noreferrer"
-                className={`group flex flex-col justify-between rounded-xl border bg-gradient-to-br p-4 transition-all hover:-translate-y-1 ${platform.accent}`}
+                style={{ borderTop: `3px solid ${platform.color}` }}
+                className="group flex flex-col justify-between rounded-b-xl border border-t-0 border-[#111111]/10 bg-[#fafaf8] p-5 transition-all hover:-translate-y-1 hover:bg-white hover:shadow-[0_16px_36px_rgba(0,0,0,0.06)]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className={`font-mono text-[10px] font-bold tracking-wider uppercase ${platform.tagColor}`}>
+                    <span
+                      style={{ color: platform.color }}
+                      className="font-mono text-[10px] font-bold tracking-wider uppercase"
+                    >
                       {platform.badge}
                     </span>
-                    <ExternalLink
-                      className="h-3.5 w-3.5 shrink-0 text-slate-300 transition-colors group-hover:text-white"
-                      aria-hidden="true"
-                    />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#111111]/40 transition-colors group-hover:text-[#111111]" />
                   </div>
-                  <h4 className="mt-2.5 font-display text-base font-bold text-white">
+                  <h4 className="mt-2.5 font-display text-base font-extrabold text-[#111111]">
                     {platform.name}
                   </h4>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-300/85">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#111111]/65">
                     {platform.description}
                   </p>
                 </div>
               </a>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
