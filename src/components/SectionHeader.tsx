@@ -16,19 +16,19 @@ export function SectionHeader({ index, eyebrow, title, description }: SectionHea
       transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
       className="mb-10 max-w-3xl md:mb-14"
     >
-      <div className="mb-3.5 inline-flex items-center gap-2.5 rounded-full border border-cyan-400/25 bg-gradient-to-r from-emerald-500/12 via-cyan-500/12 to-indigo-500/12 px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-cyan-200">
-        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-cyan-400 text-[10px] font-bold text-slate-950">
+      <div className="mb-3.5 inline-flex items-center gap-2.5 rounded-full border border-[#00E5FF]/35 bg-[#042442]/80 px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-[#7DF9FF] shadow-[0_0_20px_-6px_rgba(0,229,255,0.45)]">
+        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-[#00E5FF] to-[#0077FF] text-[10px] font-extrabold text-[#021428]">
           {index}
         </span>
         <span>{eyebrow}</span>
       </div>
 
-      <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.6rem] lg:leading-[1.12]">
+      <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.7rem] lg:leading-[1.12]">
         {title}
       </h2>
 
       {description && (
-        <p className="mt-3.5 text-base leading-relaxed text-slate-300/85 sm:text-lg">
+        <p className="mt-3.5 text-base leading-relaxed text-sky-100/75 sm:text-lg">
           {description}
         </p>
       )}

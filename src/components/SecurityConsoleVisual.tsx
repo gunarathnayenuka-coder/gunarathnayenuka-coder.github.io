@@ -1,13 +1,5 @@
 import { motion } from 'framer-motion';
-import {
-  Award,
-  Briefcase,
-  Code2,
-  ExternalLink,
-  GraduationCap,
-  ShieldCheck,
-  Terminal as TerminalIcon,
-} from 'lucide-react';
+import { Award, Lock, ShieldCheck, Terminal as TerminalIcon } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { PROFILE } from '../data/profile';
 
@@ -44,51 +36,10 @@ const COMMAND_RESPONSES: Record<string, string[]> = {
 
 const QUICK_COMMANDS = ['whoami', 'domains', 'labs', 'tools'] as const;
 
-const HIGHLIGHT_METRICS = [
-  {
-    value: '25+',
-    label: 'Web Systems',
-    sub: 'Production Delivery',
-    icon: Code2,
-    gradient: 'from-cyan-500/20 via-blue-500/15 to-transparent',
-    border: 'border-cyan-400/35',
-    text: 'text-cyan-300',
-  },
-  {
-    value: '44',
-    label: 'Cyber Badges',
-    sub: '27 HTB · 17 THM',
-    icon: ShieldCheck,
-    gradient: 'from-emerald-500/20 via-teal-500/15 to-transparent',
-    border: 'border-emerald-400/35',
-    text: 'text-emerald-300',
-  },
-  {
-    value: 'BSc',
-    label: 'Hons Degree',
-    sub: 'Cyber Security · UK',
-    icon: GraduationCap,
-    gradient: 'from-violet-500/22 via-indigo-500/15 to-transparent',
-    border: 'border-violet-400/35',
-    text: 'text-violet-300',
-  },
-  {
-    value: 'Lvl 34',
-    label: 'HTB Skilled',
-    sub: 'Script Kiddie Rank',
-    icon: Award,
-    gradient: 'from-amber-500/20 via-rose-500/15 to-transparent',
-    border: 'border-amber-400/35',
-    text: 'text-amber-300',
-  },
-];
-
 export function SecurityConsoleVisual() {
+  const [consoleOpen, setConsoleOpen] = useState(false);
   const [history, setHistory] = useState<TerminalEntry[]>([
-    {
-      command: 'whoami',
-      output: COMMAND_RESPONSES.whoami,
-    },
+    { command: 'whoami', output: COMMAND_RESPONSES.whoami },
   ]);
   const [input, setInput] = useState('');
   const logContainerRef = useRef<HTMLDivElement | null>(null);
@@ -97,21 +48,18 @@ export function SecurityConsoleVisual() {
     if (logContainerRef.current) {
       logContainerRef.current.scrollTop = logContainerRef.current.scrollHeight;
     }
-  }, [history]);
+  }, [history, consoleOpen]);
 
   const executeCommand = (rawCmd: string) => {
     const cmd = rawCmd.trim().toLowerCase();
     if (!cmd) return;
-
     if (cmd === 'clear') {
       setHistory([]);
       return;
     }
-
     const response = COMMAND_RESPONSES[cmd] ?? [
       `Unknown command "${cmd}". Try: whoami, domains, labs, tools`,
     ];
-
     setHistory((prev) => [...prev.slice(-3), { command: cmd, output: response }]);
   };
 
@@ -122,152 +70,202 @@ export function SecurityConsoleVisual() {
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-xl">
-      {/* Luminous Multi-Color Aurora Halo */}
-      <div
-        className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-emerald-500/25 via-cyan-500/20 to-violet-500/30 opacity-80 blur-2xl"
-        aria-hidden="true"
-      />
-
-      <div className="surface-panel relative overflow-hidden rounded-2xl border border-white/15">
-        {/* Vibrant Top Gradient Accent Bar */}
+    <div className="relative mx-auto flex w-full max-w-[540px] flex-col items-center">
+      {/* Giant Glowing Circular Neon Portal Centerpiece */}
+      <div className="relative flex aspect-square w-full max-w-[430px] items-center justify-center sm:max-w-[465px]">
+        {/* Ambient Electric Blue & Cyan Halo */}
         <div
-          className="h-1 w-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-violet-500"
+          className="pointer-events-none absolute -inset-6 rounded-full bg-gradient-to-tr from-[#0066FF]/35 via-[#00E5FF]/25 to-[#00F5D4]/25 blur-3xl"
           aria-hidden="true"
         />
 
-        {/* Executive Candidate Header Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-white/[0.03] px-5 py-4">
-          <div className="flex items-center gap-3.5">
-            <div className="relative">
-              <div className="h-12 w-12 rounded-full bg-gradient-to-tr from-emerald-400 via-cyan-400 to-violet-500 p-[2px]">
-                <img
-                  src={PROFILE.avatarUrl}
-                  alt={PROFILE.name}
-                  className="h-full w-full rounded-full bg-[#070C1E] object-cover"
-                />
-              </div>
-              <span
-                className="absolute right-0 bottom-0 h-3 w-3 rounded-full border-2 border-[#0B1126] bg-emerald-400"
-                title="Open to Opportunities"
-              />
-            </div>
-            <div>
-              <p className="font-display text-sm font-bold text-white">{PROFILE.name}</p>
-              <p className="font-mono text-[11px] text-cyan-300">
-                @gunarathnayenuka-coder
-              </p>
-            </div>
+        {/* Outer Rotating Orbital Dashed HUD Ring */}
+        <svg
+          viewBox="0 0 500 500"
+          className="animate-orbit-slow pointer-events-none absolute -inset-5 h-[calc(100%+40px)] w-[calc(100%+40px)]"
+          aria-hidden="true"
+        >
+          <circle
+            cx="250"
+            cy="250"
+            r="242"
+            fill="none"
+            stroke="#00E5FF"
+            strokeOpacity="0.32"
+            strokeWidth="1.2"
+            strokeDasharray="10 14"
+          />
+          <circle cx="250" cy="8" r="4" fill="#00E5FF" />
+          <circle cx="492" cy="250" r="3.5" fill="#00F5D4" />
+          <circle cx="250" cy="492" r="3.5" fill="#38BDF8" />
+        </svg>
+
+        {/* Inner Counter-Rotating Technical Arc Ring */}
+        <svg
+          viewBox="0 0 500 500"
+          className="animate-orbit-reverse pointer-events-none absolute -inset-2 h-[calc(100%+16px)] w-[calc(100%+16px)]"
+          aria-hidden="true"
+        >
+          <circle
+            cx="250"
+            cy="250"
+            r="244"
+            fill="none"
+            stroke="#0084FF"
+            strokeOpacity="0.45"
+            strokeWidth="2"
+            strokeDasharray="70 110 25 90"
+          />
+        </svg>
+
+        {/* Luminous Neon-Ringed Circular Portal with Bespoke 3D Holographic Cyber Core */}
+        <div className="portal-ring-glow relative h-full w-full overflow-hidden rounded-full border-2 border-[#00E5FF]/90 bg-[#03192F]">
+          <img
+            src="./images/cyber-core.jpg"
+            alt="3D Holographic Glassmorphic Cyber Security Shield & Defense Rings"
+            className="h-full w-full scale-[1.18] object-cover object-center brightness-110 contrast-105"
+          />
+          {/* Subtle Sapphire-Cyan Rim Vignette & Optical Lens Sheen */}
+          <div
+            className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-tr from-[#021428]/55 via-transparent to-[#00E5FF]/15"
+            aria-hidden="true"
+          />
+          <div
+            className="light-flare pointer-events-none absolute -inset-10 opacity-45"
+            aria-hidden="true"
+          />
+        </div>
+
+        {/* Signature Glowing Neon Padlock Emblem on Lower-Left Rim (Inspired by reference, elevated!) */}
+        <motion.div
+          animate={{ y: [0, -6, 0] }}
+          transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+          className="padlock-glow absolute bottom-8 -left-2 z-20 flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#00E5FF]/80 bg-[#031D38]/90 backdrop-blur-xl sm:bottom-10 sm:-left-5 sm:h-24 sm:w-24"
+          aria-hidden="true"
+        >
+          <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#00E5FF]/40 bg-[#00E5FF]/12 sm:h-16 sm:w-16">
+            <Lock className="h-8 w-8 text-[#00E5FF] drop-shadow-[0_0_12px_rgba(0,229,255,0.95)] sm:h-9 sm:w-9" />
           </div>
+        </motion.div>
 
-          <a
-            href="https://app.intigriti.com/profile/yenuka_2006"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/12 px-3 py-1 font-mono text-[10px] font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/20"
-          >
-            <Briefcase className="h-3 w-3 text-emerald-300" aria-hidden="true" />
-            <span>Open to Hiring</span>
-            <ExternalLink className="h-3 w-3 opacity-75" aria-hidden="true" />
-          </a>
-        </div>
+        {/* Top-Right Floating Glass Candidate Badge (With Avatar) */}
+        <motion.div
+          initial={{ opacity: 0, x: 14 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.55, delay: 0.25 }}
+          className="surface-panel absolute -top-1 right-0 z-20 flex items-center gap-2.5 rounded-full border-[#00E5FF]/45 py-1.5 pr-3.5 pl-1.5 shadow-[0_12px_32px_-8px_rgba(0,229,255,0.4)] sm:top-2 sm:-right-4"
+        >
+          <div className="relative h-9 w-9 shrink-0 rounded-full bg-gradient-to-tr from-[#00F5D4] to-[#0084FF] p-[1.5px]">
+            <img
+              src={PROFILE.avatarUrl}
+              alt={PROFILE.name}
+              className="h-full w-full rounded-full bg-[#021428] object-cover"
+            />
+            <span className="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full border-2 border-[#031D38] bg-emerald-400" />
+          </div>
+          <div className="leading-tight">
+            <p className="font-display text-xs font-bold text-white">Open to Hiring</p>
+            <p className="font-mono text-[10px] text-[#00E5FF]">Colombo · Remote</p>
+          </div>
+        </motion.div>
 
-        {/* Colorful 2x2 Verified Proof Bento Grid */}
-        <div className="grid grid-cols-2 gap-3 p-4 sm:p-5">
-          {HIGHLIGHT_METRICS.map((metric, idx) => {
-            const Icon = metric.icon;
-            return (
-              <motion.div
-                key={metric.label}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.1 + idx * 0.06 }}
-                className={`rounded-xl border ${metric.border} bg-gradient-to-br ${metric.gradient} p-3.5 transition-transform hover:-translate-y-0.5`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className={`font-display text-2xl font-extrabold ${metric.text}`}>
-                    {metric.value}
-                  </span>
-                  <Icon className={`h-4 w-4 ${metric.text} opacity-85`} aria-hidden="true" />
-                </div>
-                <p className="mt-1 text-xs font-semibold text-white">{metric.label}</p>
-                <p className="font-mono text-[10px] text-slate-300/80">{metric.sub}</p>
-              </motion.div>
-            );
-          })}
-        </div>
+        {/* Bottom-Right Floating Verified Cyber Rank Pill */}
+        <motion.a
+          href="https://profile.hackthebox.com/profile/01a0cc21-2268-739f-9a96-1f65345930ca"
+          target="_blank"
+          rel="noreferrer"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.35 }}
+          className="surface-panel surface-panel-hover absolute right-0 -bottom-2 z-20 flex items-center gap-2.5 rounded-2xl border-[#00E5FF]/40 px-3.5 py-2 sm:-right-4 sm:bottom-4"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#00E5FF]/25 to-[#0066FF]/30 text-[#00E5FF]">
+            <Award className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div className="leading-tight">
+            <p className="font-display text-xs font-bold text-white">44 Verified Badges</p>
+            <p className="font-mono text-[10px] text-emerald-300">27 HTB · 17 TryHackMe</p>
+          </div>
+        </motion.a>
+      </div>
 
-        {/* Compact Interactive Security Console */}
-        <div className="border-t border-white/10 bg-[#050816]/90 p-4 sm:px-5 sm:pb-5">
-          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 font-mono text-[11px] text-cyan-300">
-              <TerminalIcon className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              <span>interactive.profile:~$</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
+      {/* Optional Sleek Expandable Interactive Console Pill */}
+      <div className="mt-7 w-full max-w-[465px]">
+        <button
+          type="button"
+          onClick={() => setConsoleOpen((prev) => !prev)}
+          aria-expanded={consoleOpen}
+          className="surface-panel flex w-full items-center justify-between rounded-xl border-[#00E5FF]/30 px-4 py-2.5 font-mono text-xs text-sky-100 transition-colors hover:border-[#00E5FF]/65"
+        >
+          <span className="flex items-center gap-2">
+            <TerminalIcon className="h-3.5 w-3.5 text-[#00E5FF]" aria-hidden="true" />
+            <span className="text-[#00E5FF]">yenuka@sec-ops:~$</span>
+            <span className="hidden text-sky-200/80 sm:inline">interactive profile console</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00E5FF]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#7DF9FF]">
+            <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+            {consoleOpen ? 'Hide' : 'Launch'}
+          </span>
+        </button>
+
+        {consoleOpen && (
+          <div className="surface-panel mt-2 rounded-xl border-[#00E5FF]/35 p-3.5">
+            <div className="mb-2 flex flex-wrap gap-1.5">
               {QUICK_COMMANDS.map((cmd) => (
                 <button
                   key={cmd}
                   type="button"
                   onClick={() => executeCommand(cmd)}
-                  className="rounded-md border border-white/10 bg-white/[0.05] px-2 py-0.5 font-mono text-[10px] font-medium text-slate-200 transition-colors hover:border-cyan-400/50 hover:bg-cyan-500/15 hover:text-cyan-200"
+                  className="rounded-md border border-[#00E5FF]/30 bg-[#00E5FF]/10 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#7DF9FF] transition-colors hover:bg-[#00E5FF]/25 hover:text-white"
                 >
                   {cmd}
                 </button>
               ))}
             </div>
-          </div>
 
-          <div
-            ref={logContainerRef}
-            className="h-28 overflow-y-auto rounded-xl border border-white/10 bg-[#03050F] p-3 font-mono text-[11.5px] leading-relaxed"
-            aria-live="polite"
-          >
-            {history.length === 0 ? (
-              <p className="text-slate-400">
-                Cleared. Click a pill above or type &quot;help&quot;.
-              </p>
-            ) : (
-              history.map((entry, idx) => (
-                <div key={`${entry.command}-${idx}`} className="mb-2 last:mb-0">
-                  <div className="flex items-center gap-1.5 text-emerald-400">
-                    <span className="text-indigo-400">$</span>
-                    <span>{entry.command}</span>
+            <div
+              ref={logContainerRef}
+              className="h-28 overflow-y-auto rounded-lg border border-[#00E5FF]/20 bg-[#021020] p-2.5 font-mono text-[11px] leading-relaxed"
+              aria-live="polite"
+            >
+              {history.length === 0 ? (
+                <p className="text-sky-300/60">Cleared. Click a command above or type &quot;help&quot;.</p>
+              ) : (
+                history.map((entry, idx) => (
+                  <div key={`${entry.command}-${idx}`} className="mb-2 last:mb-0">
+                    <div className="text-[#00E5FF]">$ {entry.command}</div>
+                    <div className="mt-0.5 space-y-0.5 pl-3 text-sky-100/90">
+                      {entry.output.map((line, lineIdx) => (
+                        <div key={lineIdx}>{line}</div>
+                      ))}
+                    </div>
                   </div>
-                  <div className="mt-1 space-y-0.5 pl-3 text-[11px] text-slate-200/90">
-                    {entry.output.map((line, lineIdx) => (
-                      <div key={lineIdx}>{line}</div>
-                    ))}
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
+                ))
+              )}
+            </div>
 
-          <form onSubmit={handleSubmit} className="mt-2.5 flex items-center gap-2">
-            <label htmlFor="hero-terminal-input" className="sr-only">
-              Run terminal profile command
-            </label>
-            <div className="flex flex-1 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 focus-within:border-cyan-400/60">
-              <span className="font-mono text-xs text-cyan-400">$</span>
+            <form onSubmit={handleSubmit} className="mt-2 flex items-center gap-2">
+              <label htmlFor="hero-terminal-input" className="sr-only">
+                Run terminal command
+              </label>
               <input
                 id="hero-terminal-input"
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Try: domains, labs, tools..."
+                placeholder="Type: domains, labs, tools..."
                 autoComplete="off"
-                className="w-full bg-transparent font-mono text-xs text-slate-100 placeholder:text-slate-400 focus:outline-none"
+                className="flex-1 rounded-lg border border-[#00E5FF]/25 bg-[#021020] px-3 py-1.5 font-mono text-xs text-white placeholder:text-sky-300/45 focus:border-[#00E5FF] focus:outline-none"
               />
-            </div>
-            <button
-              type="submit"
-              className="rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 px-3.5 py-1.5 font-mono text-[11px] font-bold text-slate-950 transition-opacity hover:opacity-90"
-            >
-              Run
-            </button>
-          </form>
-        </div>
+              <button
+                type="submit"
+                className="btn-aurora rounded-lg px-3.5 py-1.5 font-mono text-[11px] font-extrabold text-[#021428]"
+              >
+                Run
+              </button>
+            </form>
+          </div>
+        )}
       </div>
     </div>
   );

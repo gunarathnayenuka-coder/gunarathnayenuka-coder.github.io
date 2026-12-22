@@ -44,7 +44,7 @@ export const PROJECTS: ProjectItem[] = [
       'Engineered the Python/Flask scanning pipeline, AI risk-analysis and remediation report generator, and MySQL-backed interactive dashboard.',
     technologies: ['Python', 'Flask', 'MySQL', 'HTML5', 'CSS3', 'AppSec Automation'],
     schematic: 'security-automation',
-    imageUrl: null,
+    imageUrl: './images/cyber-core.jpg',
     githubUrl: null,
     liveUrl: null,
   },

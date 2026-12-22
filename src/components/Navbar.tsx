@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Download, Menu, Shield, Sparkles, X } from 'lucide-react';
+import { Download, Menu, Shield, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { NAV_ITEMS, PROFILE } from '../data/profile';
+import { GitHubIcon, LinkedInIcon } from './BrandIcons';
 
 export function Navbar() {
   const [activeSection, setActiveSection] = useState<string>('home');
@@ -10,7 +11,7 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 18);
 
       const scrollPosition = window.scrollY + 140;
       let current = 'home';
@@ -61,13 +62,13 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-white/10 bg-[#060918]/82 backdrop-blur-xl shadow-[0_14px_36px_-18px_rgba(6,182,212,0.28)]'
-          : 'border-b border-transparent bg-transparent'
+          ? 'border-b border-[#00E5FF]/20 bg-[#02162B]/90 backdrop-blur-xl shadow-[0_12px_36px_-16px_rgba(0,229,255,0.35)]'
+          : 'border-b border-[#00E5FF]/10 bg-[#02162B]/65 backdrop-blur-md'
       }`}
     >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-cyan-400 focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-slate-950"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-[#00E5FF] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-[#021428]"
       >
         Skip to main content
       </a>
@@ -76,7 +77,7 @@ export function Navbar() {
         aria-label="Primary Navigation"
         className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
       >
-        {/* Brand Identity */}
+        {/* Left Brand Identity */}
         <a
           href="#home"
           onClick={(e) => {
@@ -85,27 +86,27 @@ export function Navbar() {
           }}
           className="group flex items-center gap-3 focus-visible:rounded-lg"
         >
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 via-cyan-400 to-indigo-500 p-[1.5px] shadow-[0_0_24px_-6px_rgba(34,211,238,0.65)]">
-            <span className="flex h-full w-full items-center justify-center rounded-[10px] bg-[#070C1E] font-mono text-xs font-extrabold tracking-wider text-white">
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#00E5FF] via-[#0095FF] to-[#0051FF] p-[1.5px] shadow-[0_0_24px_-4px_rgba(0,229,255,0.75)]">
+            <span className="flex h-full w-full items-center justify-center rounded-[10px] bg-[#02182F] font-display text-sm font-black tracking-wider text-[#00E5FF]">
               {PROFILE.monogram}
             </span>
             <Shield
-              className="pointer-events-none absolute -right-1 -bottom-1 h-3.5 w-3.5 fill-[#070C1E] text-emerald-400"
+              className="pointer-events-none absolute -right-1 -bottom-1 h-3.5 w-3.5 fill-[#02182F] text-[#00F5D4]"
               aria-hidden="true"
             />
           </span>
           <div className="flex flex-col">
-            <span className="font-display text-sm font-extrabold tracking-wide text-white transition-colors group-hover:text-cyan-300">
-              {PROFILE.brandMark}
+            <span className="font-display text-base font-bold tracking-wider text-white transition-colors group-hover:text-[#00E5FF]">
+              YENUKA<span className="font-light text-[#00E5FF]">.SEC</span>
             </span>
-            <span className="hidden font-mono text-[10px] tracking-[0.14em] text-cyan-300/75 sm:block">
-              CYBER · DEVOPS · FULL-STACK
+            <span className="hidden font-mono text-[9.5px] tracking-[0.18em] text-sky-300/75 sm:block">
+              CYBER SECURITY ENGINEER
             </span>
           </div>
         </a>
 
-        {/* Desktop Pill Nav */}
-        <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-slate-900/65 p-1.5 backdrop-blur-md lg:flex">
+        {/* Center Navigation Links (Clean Futuristic Uppercase Track) */}
+        <div className="hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -117,48 +118,69 @@ export function Navbar() {
                   handleNavClick(item.id);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-colors ${
+                className={`relative px-3.5 py-2 font-display text-xs font-semibold tracking-[0.14em] uppercase transition-colors ${
                   isActive
-                    ? 'text-white'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'text-[#00E5FF]'
+                    : 'text-sky-100/80 hover:text-[#00E5FF]'
                 }`}
               >
+                {item.label}
                 {isActive && (
                   <motion.span
-                    layoutId="activeNavPill"
+                    layoutId="activeCyberUnderline"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-emerald-500/80 via-cyan-500/80 to-indigo-500/80 shadow-[0_0_18px_-4px_rgba(34,211,238,0.75)]"
+                    className="absolute inset-x-3 -bottom-[1px] h-[2px] rounded-full bg-gradient-to-r from-[#00F5D4] via-[#00E5FF] to-[#0084FF] shadow-[0_0_12px_#00E5FF]"
                   />
                 )}
-                {item.label}
               </a>
             );
           })}
         </div>
 
-        {/* Desktop Right CTAs */}
+        {/* Right Action Pill + Circular Cyan Social Icons (Inspired by reference top-right bar) */}
         <div className="hidden items-center gap-2.5 lg:flex">
           {PROFILE.cvUrl && (
             <a
               href={PROFILE.cvUrl}
               download="Yenuka_Gunarathna_CV.pdf"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-100 transition-all hover:border-cyan-400/50 hover:bg-white/10 hover:text-cyan-200"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#00E5FF]/40 bg-[#042442]/80 px-4 py-2 font-display text-xs font-bold tracking-wider uppercase text-[#7DF9FF] transition-all hover:border-[#00E5FF] hover:bg-[#00E5FF]/15 hover:text-white"
             >
-              <Download className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
-              CV PDF
+              <Download className="h-3.5 w-3.5 text-[#00E5FF]" aria-hidden="true" />
+              CV
             </a>
           )}
+
           <a
             href="#contact"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('contact');
             }}
-            className="btn-aurora inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-slate-950"
+            className="btn-aurora inline-flex items-center rounded-full px-5 py-2 font-display text-xs font-extrabold tracking-widest uppercase text-[#021428]"
           >
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             Hire Me
           </a>
+
+          <div className="ml-1 flex items-center gap-1.5">
+            <a
+              href="https://www.linkedin.com/in/yenuka-gunarathna-a97998360/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn Profile"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#00E5FF] text-[#021428] shadow-[0_0_16px_-2px_rgba(0,229,255,0.8)] transition-transform hover:scale-105"
+            >
+              <LinkedInIcon className="h-4 w-4" />
+            </a>
+            <a
+              href="https://github.com/gunarathnayenuka-coder"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub Profile"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#00E5FF] text-[#021428] shadow-[0_0_16px_-2px_rgba(0,229,255,0.8)] transition-transform hover:scale-105"
+            >
+              <GitHubIcon className="h-4 w-4" />
+            </a>
+          </div>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -168,7 +190,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation-drawer"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-100 transition-colors hover:border-cyan-400/50 hover:text-cyan-300 lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#00E5FF]/35 bg-[#042442]/80 text-[#00E5FF] transition-colors hover:border-[#00E5FF] lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -193,7 +215,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-x-0 top-[4.5rem] z-50 border-b border-white/10 bg-[#080D22]/96 px-4 pt-4 pb-6 shadow-2xl backdrop-blur-xl lg:hidden"
+              className="fixed inset-x-0 top-[4.5rem] z-50 border-b border-[#00E5FF]/25 bg-[#02182F]/98 px-4 pt-4 pb-6 shadow-2xl backdrop-blur-xl lg:hidden"
             >
               <div className="flex flex-col space-y-1.5">
                 {NAV_ITEMS.map((item, idx) => {
@@ -206,25 +228,25 @@ export function Navbar() {
                         e.preventDefault();
                         handleNavClick(item.id);
                       }}
-                      className={`flex items-center justify-between rounded-xl border px-4 py-3 text-xs font-semibold tracking-wider uppercase transition-colors ${
+                      className={`flex items-center justify-between rounded-xl border px-4 py-3 font-display text-xs font-bold tracking-[0.14em] uppercase transition-colors ${
                         isActive
-                          ? 'border-cyan-400/45 bg-gradient-to-r from-emerald-500/15 via-cyan-500/15 to-indigo-500/15 text-cyan-200'
-                          : 'border-transparent text-slate-300 hover:border-white/10 hover:bg-white/5 hover:text-white'
+                          ? 'border-[#00E5FF]/50 bg-[#00E5FF]/15 text-[#00E5FF]'
+                          : 'border-transparent text-sky-100 hover:border-[#00E5FF]/20 hover:bg-white/5'
                       }`}
                     >
                       <span>{item.label}</span>
-                      <span className="font-mono text-[10px] text-slate-400">0{idx + 1}</span>
+                      <span className="font-mono text-[10px] text-sky-300/60">0{idx + 1}</span>
                     </a>
                   );
                 })}
               </div>
 
-              <div className="mt-4 flex flex-col gap-2.5 border-t border-white/10 pt-4">
+              <div className="mt-4 flex flex-col gap-2.5 border-t border-[#00E5FF]/20 pt-4">
                 {PROFILE.cvUrl && (
                   <a
                     href={PROFILE.cvUrl}
                     download="Yenuka_Gunarathna_CV.pdf"
-                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/35 bg-cyan-500/10 px-4 py-3 text-xs font-bold tracking-wider uppercase text-cyan-200 transition-colors hover:bg-cyan-500/20"
+                    className="flex w-full items-center justify-center gap-2 rounded-full border border-[#00E5FF]/45 bg-[#00E5FF]/12 px-4 py-3 font-display text-xs font-bold tracking-wider uppercase text-[#7DF9FF]"
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />
                     Download CV (PDF)
@@ -236,7 +258,7 @@ export function Navbar() {
                     e.preventDefault();
                     handleNavClick('contact');
                   }}
-                  className="btn-aurora flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold tracking-wider uppercase text-slate-950"
+                  className="btn-aurora flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 font-display text-xs font-extrabold tracking-widest uppercase text-[#021428]"
                 >
                   Hire / Let&apos;s Connect
                 </a>

@@ -20,7 +20,7 @@ export function Footer() {
   const configuredChannels = PROFILE.contacts.filter((c) => c.configured && c.href);
 
   return (
-    <footer className="border-t border-white/10 bg-[#040714]">
+    <footer className="border-t border-[#00E5FF]/20 bg-[#021020]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
         <div className="grid gap-10 md:grid-cols-12 md:items-start">
           {/* Brand & Identity */}
@@ -37,7 +37,7 @@ export function Footer() {
               </span>
               <div>
                 <p className="font-display text-sm font-extrabold tracking-wide text-white">
-                  {PROFILE.brandMark}
+                  YENUKA<span className="font-light text-[#00E5FF]">.SEC</span>
                 </p>
                 <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-cyan-300/80">
                   {PROFILE.name} · {PROFILE.location}
