@@ -33,7 +33,7 @@ export function Projects() {
             index="05"
             eyebrow="Featured Work"
             title="Selected Engineering, Security & Infrastructure Builds."
-            description="Verified cybersecurity, full-stack, and production infrastructure builds across eSupport Technology (25+ client projects), Intigriti research, and public GitHub repositories."
+            description="Verified cybersecurity, full-stack, and production infrastructure builds spanning 25+ commercial web systems, Intigriti security research, and public GitHub repositories."
           />
 
           {/* Vibrant Category Filter */}

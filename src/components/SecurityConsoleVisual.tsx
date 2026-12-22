@@ -20,7 +20,7 @@ const COMMAND_RESPONSES: Record<string, string[]> = {
   whoami: [
     'Yenuka Gunarathna — Colombo, Sri Lanka',
     'BSc (Hons) Cyber Security & Digital Forensics · Kingston University',
-    'eSupport Technology (25+ Web Projects) · Intigriti Researcher (@yenuka_2006)',
+    '25+ Production Web Systems · Intigriti Researcher (@yenuka_2006)',
   ],
   domains: [
     '[01] AppSec & APIs     -> OWASP Top 10, IDOR/BOLA, AuthN/AuthZ, Source Audit',
@@ -48,7 +48,7 @@ const HIGHLIGHT_METRICS = [
   {
     value: '25+',
     label: 'Web Systems',
-    sub: 'eSupport Technology',
+    sub: 'Production Delivery',
     icon: Code2,
     gradient: 'from-cyan-500/20 via-blue-500/15 to-transparent',
     border: 'border-cyan-400/35',

@@ -66,7 +66,7 @@ export const PROFILE = {
   heroHeadlineLine1: 'SECURING DIGITAL SYSTEMS.',
   heroHeadlineLine2: "ENGINEERING WHAT'S NEXT.",
   heroDescription:
-    'Cyber Security, DevOps, and Full-Stack professional with a BSc (Hons) in Cyber Security & Digital Forensics. Working across 25+ web systems at eSupport Technology and freelance vulnerability research on Intigriti — combining an adversarial mindset with a builder’s discipline.',
+    'Cyber Security, DevOps, and Full-Stack professional with a BSc (Hons) in Cyber Security & Digital Forensics. Experienced across 25+ production web systems and freelance vulnerability research on Intigriti — combining an adversarial mindset with a builder’s discipline.',
   cvUrl: './Yenuka_Gunarathna_CV.pdf' as string | null,
   cvLabel: 'Download CV',
 
@@ -74,7 +74,7 @@ export const PROFILE = {
   aboutLead:
     'Modern systems fail at the seams — between application logic, API authorization boundaries, and the infrastructure carrying production traffic. With a BSc (Hons) in Cyber Security & Digital Forensics, I close those gaps through disciplined security engineering and hands-on full-stack delivery.',
   aboutSecondary:
-    'From developing and deploying 25+ production web applications at eSupport Technology to conducting authorized web and API vulnerability research on Intigriti (@yenuka_2006), I approach engineering with both an adversarial eye and operational reliability — fixing root causes rather than surface symptoms.',
+    'From developing and deploying 25+ production web applications to conducting authorized web and API vulnerability research on Intigriti (@yenuka_2006), I approach engineering with both an adversarial eye and operational reliability — fixing root causes rather than surface symptoms.',
 
   aboutPillars: [
     {
@@ -136,9 +136,9 @@ export const PROFILE = {
 
   verifiedEmployment: [
     {
-      id: 'esupport-tech',
+      id: 'enterprise-web-sec',
       role: 'Cyber Security, DevOps & Full-Stack Developer',
-      organization: 'eSupport Technology',
+      organization: 'Production Web & Security Engineering',
       period: 'September 2026 – Present',
       location: 'Sri Lanka',
       summary:

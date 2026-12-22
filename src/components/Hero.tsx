@@ -5,8 +5,8 @@ import { SecurityConsoleVisual } from './SecurityConsoleVisual';
 
 const VERIFIED_TRUST_STRIP = [
   {
-    label: 'eSupport Technology',
-    detail: '25+ Full-Stack Projects',
+    label: '25+ Production Builds',
+    detail: 'Full-Stack & DevSecOps',
     dot: 'bg-cyan-400',
     href: '#experience',
   },

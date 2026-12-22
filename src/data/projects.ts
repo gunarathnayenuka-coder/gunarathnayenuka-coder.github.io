@@ -49,12 +49,12 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: null,
   },
   {
-    id: 'esupport-seo-audit',
+    id: 'technical-seo-audit',
     number: 'PROJECT 02',
-    title: 'eSupport SEO Audit Platform',
+    title: 'Automated Technical SEO Audit Platform',
     category: 'Full-Stack',
     categoryLabel: 'Full-Stack & Technical Analysis',
-    status: 'Production System · eSupport Technology',
+    status: 'Production System',
     description:
       'A website audit and reporting platform focused on real crawl evidence, measurable technical SEO diagnostics, issue prioritization, and structured client reports.',
     contribution:
@@ -71,7 +71,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Multi-Vendor LMS Platform',
     category: 'Full-Stack',
     categoryLabel: 'Full-Stack Architecture & CI/CD',
-    status: 'Production System · eSupport Technology',
+    status: 'Production System',
     description:
       'A multi-vendor learning management platform involving modular full-stack development, relational database modeling with Prisma, role-based access workflows, and CI/CD deployment preparation.',
     contribution:
@@ -139,7 +139,7 @@ export const PROJECTS: ProjectItem[] = [
     title: '25+ Production Deployments & Security Operations',
     category: 'Infrastructure',
     categoryLabel: 'DevOps, Hardening & Bug Bounty',
-    status: 'Ongoing · eSupport & Intigriti',
+    status: 'Ongoing · Production & Intigriti',
     description:
       'Hands-on production deployment, Linux hardening, DNS/Cloudflare configuration, GitHub Actions CI/CD, and application security reviews across 25+ commercial web projects (tourism, retail, education, corporate) alongside Intigriti freelance security research.',
     contribution:
